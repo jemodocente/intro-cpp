@@ -1,0 +1,54 @@
+---
+import { Code, Icon } from "@astrojs/starlight/components";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const units = [
+    ["Tu primer programa", "Estructura, compilación y entrada/salida", "unidad-1-primer-programa"],
+    ["Variables y operadores", "Tipos de datos y expresiones", "unidad-2-variables-y-operadores"],
+    ["Decisiones", "Condiciones y control del flujo", "unidad-3-decisiones"],
+    ["Ciclos", "Repetición e iteración", "unidad-4-ciclos"],
+    ["Funciones", "Organización y reutilización del código", "unidad-5-funciones"],
+    ["Vectores", "Colecciones de una dimensión", "unidad-6-vectores"],
+    ["Matrices", "Datos en filas y columnas", "unidad-7-matrices"],
+    ["Biblioteca string", "Trabajo con cadenas de texto", "unidad-8-biblioteca-string"],
+    ["Biblioteca cmath", "Funciones matemáticas", "unidad-9-biblioteca-cmath"],
+    ["Práctica integradora", "Aplica lo aprendido", "unidad-10-practica-integradora"],
+];
+const code = '#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << "Hola, mundo" << endl;\n    return 0;\n}';
+---
+
+<section class="course-intro" aria-label="Bienvenida a la guía">
+    <div class="course-intro-copy">
+        <p>Esta guía reúne las bases que necesitas para los temas que vienen: recursividad, estructuras, punteros, listas enlazadas y programación orientada a objetos. Todos esos temas usan lo que aquí repasarás, así que conviene dominarlo antes de avanzar.</p>
+        <div class="course-actions">
+            <a class="course-start" href={`${base}/unidad-1-primer-programa/`}>Comenzar el repaso <Icon name="right-arrow" size="1.1rem" /></a>
+            <a class="course-contents-link" href="#temario">Explorar el temario <Icon name="down-arrow" size="1rem" /></a>
+        </div>
+    </div>
+    <div class="course-first-program">
+        <Code code={code} lang="cpp" title="primer-programa.cpp" />
+        <div class="course-program-output"><span>Salida</span><samp>Hola, mundo</samp></div>
+    </div>
+</section>
+
+<section class="course-syllabus" aria-labelledby="temario">
+    <div class="course-section-heading">
+        <h2 id="temario">Un recorrido por las bases</h2>
+        <span>Del primer programa a la práctica</span>
+    </div>
+    <ol class="course-unit-list" role="list">
+        {units.map(([title, description, slug], index) => (
+            <li>
+                <a href={`${base}/${slug}/`}>
+                    <span class="course-unit-number" aria-label={`Unidad ${index + 1}`}>{String(index + 1).padStart(2, "0")}</span>
+                    <span class="course-unit-description"><strong>{title}</strong><span>{description}</span></span>
+                    <Icon name="right-arrow" size="1.2rem" />
+                </a>
+            </li>
+        ))}
+    </ol>
+    <div class="course-resources">
+        <a href={`${base}/lista-verificacion/`}><Icon name="approve-check" size="1.2rem" /> Lista de verificación <Icon name="right-arrow" size="1rem" /></a>
+        <a href={`${base}/apendice-soluciones/`}><Icon name="open-book" size="1.2rem" /> Apéndice de soluciones <Icon name="right-arrow" size="1rem" /></a>
+    </div>
+</section>

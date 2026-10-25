@@ -1,49 +1,31 @@
-# Starlight Starter Kit: Basics
+# Fundamentos de C++
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+Guía de repaso en español con diez unidades, ejemplos, ejercicios, lista de verificación y soluciones. Construida con Astro y Starlight.
 
-```
-npm create astro@latest -- --template starlight
-```
+## Desarrollo local
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Usa Node.js 22.22.3 (indicado en `.nvmrc`):
 
-## 🚀 Project Structure
-
-Inside of your Astro + Starlight project, you'll see the following folders and files:
-
-```
-.
-├── public/
-├── src/
-│   ├── assets/
-│   ├── content/
-│   │   └── docs/
-│   └── content.config.ts
-├── astro.config.mjs
-├── package.json
-└── tsconfig.json
+```sh
+nvm use
+npm ci
+npm run dev -- --background
 ```
 
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
+Abre `http://localhost:4321/intro-cpp/`. Para gestionar el servidor: `npm run dev -- status`, `npm run dev -- logs` y `npm run dev -- stop`.
 
-Images can be added to `src/assets/` and embedded in Markdown with a relative link.
+## GitHub Pages
 
-Static assets, like favicons, can be placed in the `public/` directory.
+Repositorio público: https://github.com/jemodocente/intro-cpp
+URL de publicación: https://jemodocente.github.io/intro-cpp/
 
-## 🧞 Commands
+El workflow `.github/workflows/deploy.yml` compila y publica cada push a `main`. En la configuración del repositorio, **Pages → Source** debe estar en **GitHub Actions**. También se puede ejecutar manualmente desde Actions.
 
-All commands are run from the root of the project, from a terminal:
+```sh
+npm run build
+npm run preview
+```
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+La compilación genera `dist/`, incluyendo el índice de búsqueda de Pagefind y el sitemap. `site` y `base` se configuran en `astro.config.mjs`; los enlaces de los componentes usan `import.meta.env.BASE_URL`.
 
-## 👀 Want to learn more?
-
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+La fuente Literata se distribuye localmente con su licencia en `public/fonts/OFL-Literata.txt`.

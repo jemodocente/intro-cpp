@@ -1,0 +1,1293 @@
+---
+title: "Apéndice: soluciones de todos los ejercicios"
+description: "Soluciones paso a paso de todos los ejercicios propuestos."
+sidebar:
+    order: 13
+---
+
+Intenta cada ejercicio antes de mirar su solución. Si tu programa produce el mismo resultado con otro código, también es correcto: en programación suele haber varias soluciones válidas. Los valores de ejemplo te sirven para comprobar tu respuesta.
+
+## Unidad 1: Tu primer programa
+
+**Ejercicio 1.1.**
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Juan Pérez" << endl;
+    cout << "Ingeniería en Sistemas" << endl;
+    return 0;
+}
+```
+
+Reemplaza el texto por tu nombre y tu carrera.
+
+**Ejercicio 1.2.** Con las entradas 4 y 9, la salida es `Suma: 13`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b;
+    cout << "Primer número: ";
+    cin >> a;
+    cout << "Segundo número: ";
+    cin >> b;
+    cout << "Suma: " << a + b << endl;
+    return 0;
+}
+```
+
+**Ejercicio 1.3.** Si naciste en 2000, la salida será `En 2026 tendrás 26 años.`
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int anioNacimiento;
+    cout << "¿En qué año naciste? ";
+    cin >> anioNacimiento;
+    cout << "En 2026 tendrás " << 2026 - anioNacimiento << " años." << endl;
+    return 0;
+}
+```
+
+**Ejercicio 1.4.**
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "***" << endl;
+    cout << "***" << endl;
+    cout << "***" << endl;
+    return 0;
+}
+```
+
+**Ejercicio 1.5.** Faltaban dos puntos y coma: después de `using namespace std` y después de `endl`. Corregido:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Hola" << endl;
+    return 0;
+}
+```
+
+El compilador suele señalar la línea siguiente al error real. Si una línea parece correcta pero el error aparece en la siguiente, revisa la anterior.
+
+## Unidad 2: Variables, tipos de datos y operadores
+
+**Ejercicio 2.1.** Los valores son de muestra: cámbialos por los tuyos.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int edad = 20;
+    double estatura = 1.75;
+    char inicial = 'J';
+
+    cout << edad << endl;
+    cout << estatura << endl;
+    cout << inicial << endl;
+    return 0;
+}
+```
+
+**Ejercicio 2.2.** Si `a` vale 4 y `b` vale 9, al final `a` vale 9 y `b` vale 4.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a = 4, b = 9;
+    int aux;
+
+    aux = a;   // guardamos el valor de a
+    a = b;     // a recibe el valor de b
+    b = aux;   // b recibe el valor guardado
+
+    cout << "a = " << a << ", b = " << b << endl;   // a = 9, b = 4
+    return 0;
+}
+```
+
+**Ejercicio 2.3.** Con las calificaciones 7, 8 y 8, la salida es `Promedio: 7.66667`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int c1, c2, c3;
+    cout << "Calificación 1: ";
+    cin >> c1;
+    cout << "Calificación 2: ";
+    cin >> c2;
+    cout << "Calificación 3: ";
+    cin >> c3;
+
+    double promedio = (c1 + c2 + c3) / 3.0;   // 3.0 conserva los decimales
+    cout << "Promedio: " << promedio << endl;
+    return 0;
+}
+```
+
+**Ejercicio 2.4.** La predicción correcta es `3`, `2` y `8.5`:
+
+```
+3
+2
+8.5
+```
+
+La primera línea es 17 / 5, que da 3 porque es división entera. La segunda es el residuo, 2. La tercera usa `2.0`, así que la división conserva los decimales.
+
+**Ejercicio 2.5.** Con 1234, la salida es `4`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int numero;
+    cout << "Escribe un número de cuatro cifras: ";
+    cin >> numero;
+    cout << "Último dígito: " << numero % 10 << endl;
+    return 0;
+}
+```
+
+**Ejercicio 2.6.** Hay dos problemas:
+
+1. `total` no está inicializada, así que `total += 10` suma sobre un valor indefinido. Corrección: `int total = 0;`.
+2. `n / 2` divide enteros: 7 / 2 da 3 antes de convertirse en `double`. Corrección: `double mitad = n / 2.0;`, que da 3.5.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int total = 0;
+    total += 10;
+
+    int n = 7;
+    double mitad = n / 2.0;
+
+    cout << total << " " << mitad << endl;   // 10 3.5
+    return 0;
+}
+```
+
+## Unidad 3: Decisiones con if, else y switch
+
+**Ejercicio 3.1.** Con -5, la salida es `Negativo`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Escribe un número: ";
+    cin >> n;
+
+    if (n > 0) {
+        cout << "Positivo" << endl;
+    } else if (n < 0) {
+        cout << "Negativo" << endl;
+    } else {
+        cout << "Cero" << endl;
+    }
+    return 0;
+}
+```
+
+**Ejercicio 3.2.** Con 15, la salida es `Adolescente`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int edad;
+    cout << "Edad: ";
+    cin >> edad;
+
+    if (edad < 12) {
+        cout << "Niño" << endl;
+    } else if (edad <= 17) {
+        cout << "Adolescente" << endl;
+    } else {
+        cout << "Adulto" << endl;
+    }
+    return 0;
+}
+```
+
+**Ejercicio 3.3.** Con 8 y 12, la salida es `El mayor es 12`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int a, b;
+    cout << "Primer número: ";
+    cin >> a;
+    cout << "Segundo número: ";
+    cin >> b;
+
+    if (a > b) {
+        cout << "El mayor es " << a << endl;
+    } else if (b > a) {
+        cout << "El mayor es " << b << endl;
+    } else {
+        cout << "Son iguales" << endl;
+    }
+    return 0;
+}
+```
+
+**Ejercicio 3.4.** Con 3, la salida es `Miércoles`. Si escribes 9, la salida es `Número inválido`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int dia;
+    cout << "Número del día (1 a 7): ";
+    cin >> dia;
+
+    switch (dia) {
+        case 1:
+            cout << "Lunes" << endl;
+            break;
+        case 2:
+            cout << "Martes" << endl;
+            break;
+        case 3:
+            cout << "Miércoles" << endl;
+            break;
+        case 4:
+            cout << "Jueves" << endl;
+            break;
+        case 5:
+            cout << "Viernes" << endl;
+            break;
+        case 6:
+            cout << "Sábado" << endl;
+            break;
+        case 7:
+            cout << "Domingo" << endl;
+            break;
+        default:
+            cout << "Número inválido" << endl;
+    }
+    return 0;
+}
+```
+
+**Ejercicio 3.5.** Con 73, la salida es `C`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int nota;
+    cout << "Nota (0 a 100): ";
+    cin >> nota;
+
+    if (nota >= 90) {
+        cout << "A" << endl;
+    } else if (nota >= 80) {
+        cout << "B" << endl;
+    } else if (nota >= 70) {
+        cout << "C" << endl;
+    } else if (nota >= 60) {
+        cout << "D" << endl;
+    } else {
+        cout << "F" << endl;
+    }
+    return 0;
+}
+```
+
+**Ejercicio 3.6.** Hay dos errores: `=` se usó en lugar de `>=`, y el punto y coma después del `if` cierra la instrucción antes del `else`. Corregido:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int nota = 65;
+    if (nota >= 60) {
+        cout << "Aprobado" << endl;
+    } else {
+        cout << "Reprobado" << endl;
+    }
+    return 0;
+}
+```
+
+## Unidad 4: Ciclos o bucles
+
+**Ejercicio 4.1.** Imprime 1, 2, 3, … hasta 10, uno por línea.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    for (int i = 1; i <= 10; i++) {
+        cout << i << endl;
+    }
+    return 0;
+}
+```
+
+**Ejercicio 4.2.** Imprime 2, 4, 6, … hasta 20.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    for (int i = 2; i <= 20; i += 2) {
+        cout << i << endl;
+    }
+    return 0;
+}
+```
+
+**Ejercicio 4.3.** Con `n = 4`, la salida es `Suma: 10`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "n: ";
+    cin >> n;
+
+    int suma = 0;
+    for (int i = 1; i <= n; i++) {
+        suma += i;
+    }
+    cout << "Suma: " << suma << endl;
+    return 0;
+}
+```
+
+**Ejercicio 4.4.** Con 5, la salida es `Factorial: 120`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cout << "Número: ";
+    cin >> n;
+
+    int factorial = 1;    // empieza en 1, no en 0
+    for (int i = 1; i <= n; i++) {
+        factorial *= i;
+    }
+
+    cout << "Factorial: " << factorial << endl;
+    return 0;
+}
+```
+
+**Ejercicio 4.5.** Con 1234, la salida es `Suma de cifras: 10`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int numero;
+    cout << "Número positivo: ";
+    cin >> numero;
+
+    int suma = 0;
+    while (numero > 0) {
+        suma += numero % 10;     // última cifra
+        numero = numero / 10;    // quitamos la última cifra
+    }
+    cout << "Suma de cifras: " << suma << endl;
+    return 0;
+}
+```
+
+**Ejercicio 4.6.** El ciclo se repite hasta que el número esté entre 1 y 10.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    do {
+        cout << "Escribe un número entre 1 y 10: ";
+        cin >> n;
+    } while (n < 1 || n > 10);
+
+    cout << "Número válido" << endl;
+    return 0;
+}
+```
+
+**Ejercicio 4.7.** La tabla incluye las nueve multiplicaciones, desde `1 x 1 = 1` hasta `3 x 3 = 9`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    for (int i = 1; i <= 3; i++) {
+        for (int j = 1; j <= 3; j++) {
+            cout << i << " x " << j << " = " << i * j << endl;
+        }
+    }
+    return 0;
+}
+```
+
+**Ejercicio 4.8.** Hay dos problemas:
+
+1. `suma` no está inicializada.
+2. `suma = 0;` dentro del ciclo reinicia el acumulador en cada vuelta. Al final solo queda el último valor, 5.
+
+Corregido, con resultado 15:
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int suma = 0;
+    for (int i = 1; i <= 5; i++) {
+        suma += i;
+    }
+    cout << suma << endl;   // 15
+    return 0;
+}
+```
+
+## Unidad 5: Funciones
+
+**Ejercicio 5.1.** Con 7 y 12, la salida es `12`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int maximo(int a, int b) {
+    if (a > b) {
+        return a;
+    }
+    return b;
+}
+
+int main() {
+    cout << maximo(7, 12) << endl;   // 12
+    return 0;
+}
+```
+
+**Ejercicio 5.2.** Con ancho 4 y alto 2, se imprimen dos filas de cuatro asteriscos.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+void mostrarRectangulo(int ancho, int alto) {
+    for (int fila = 0; fila < alto; fila++) {
+        for (int col = 0; col < ancho; col++) {
+            cout << "*";
+        }
+        cout << endl;
+    }
+}
+
+int main() {
+    mostrarRectangulo(4, 2);
+    return 0;
+}
+```
+
+**Ejercicio 5.3.** `boolalpha` hace que `cout` escriba `true` o `false` en lugar de 1 o 0.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+bool esPar(int n) {
+    return n % 2 == 0;
+}
+
+int main() {
+    cout << boolalpha;
+    cout << esPar(4) << endl;   // true
+    cout << esPar(7) << endl;   // false
+    cout << esPar(0) << endl;   // true
+    return 0;
+}
+```
+
+**Ejercicio 5.4.** Con 5, la salida es `5! = 120`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int factorial(int n) {
+    int resultado = 1;
+    for (int i = 1; i <= n; i++) {
+        resultado *= i;
+    }
+    return resultado;
+}
+
+int main() {
+    cout << "5! = " << factorial(5) << endl;
+    return 0;
+}
+```
+
+**Ejercicio 5.5.** No cambian. La función recibe copias de `a` y `b`, y el intercambio ocurre solo en esas copias. Al terminar la función, las copias desaparecen, así que `x` sigue valiendo 4 y `y` sigue valiendo 9. Este es el paso por valor de la sección 5.3. Para lograr el intercambio real se necesitan punteros, que se estudiarán más adelante.
+
+**Ejercicio 5.6.** Hay dos problemas:
+
+1. `calcularCuadrado` está declarada como `int`, pero no tiene `return`. Corrección: agregar `return resultado;` al final.
+2. `resultado` solo existe dentro de `calcularCuadrado`, así que `main` no puede verla. Corrección: borrar la línea `cout << resultado << endl;`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int calcularCuadrado(int n) {
+    int resultado = n * n;
+    return resultado;
+}
+
+int main() {
+    cout << calcularCuadrado(3) << endl;   // 9
+    return 0;
+}
+```
+
+## Unidad 6: Vectores (arreglos unidimensionales)
+
+**Ejercicio 6.1.** La salida son los valores 10, 20, 30 y 40, uno por línea.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int valores[4] = {10, 20, 30, 40};
+    for (int i = 0; i < 4; i++) {
+        cout << valores[i] << endl;
+    }
+    return 0;
+}
+```
+
+**Ejercicio 6.2.** Cuenta los números mayores que 10 de los cinco que escribe el usuario.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int datos[5];
+    int mayores = 0;
+
+    for (int i = 0; i < 5; i++) {
+        cout << "Número " << i + 1 << ": ";
+        cin >> datos[i];
+    }
+
+    for (int i = 0; i < 5; i++) {
+        if (datos[i] > 10) {
+            mayores++;
+        }
+    }
+
+    cout << "Mayores que 10: " << mayores << endl;
+    return 0;
+}
+```
+
+**Ejercicio 6.3.** Con el arreglo `{3, 7, 1, 9, 4}`, la suma es 24 y el promedio es `4.8`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int datos[5] = {3, 7, 1, 9, 4};
+    double suma = 0;
+
+    for (int i = 0; i < 5; i++) {
+        suma += datos[i];
+    }
+
+    double promedio = suma / 5;   // suma es double, así que hay decimales
+    cout << "Promedio: " << promedio << endl;
+    return 0;
+}
+```
+
+**Ejercicio 6.4.** Con el arreglo `{2, 5, 8, 11, 14, 3}`, hay 3 pares: 2, 8 y 14.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int contarPares(int arr[], int n) {
+    int pares = 0;
+    for (int i = 0; i < n; i++) {
+        if (arr[i] % 2 == 0) {
+            pares++;
+        }
+    }
+    return pares;
+}
+
+int main() {
+    int numeros[6] = {2, 5, 8, 11, 14, 3};
+    cout << "Pares: " << contarPares(numeros, 6) << endl;   // 3
+    return 0;
+}
+```
+
+**Ejercicio 6.5.** Con `{1, 2, 3, 4}`, el arreglo queda como `{4, 3, 2, 1}`. El ciclo solo necesita llegar a la mitad, porque cada intercambio mueve dos casillas a la vez.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+void invertir(int arr[], int n) {
+    for (int i = 0; i < n / 2; i++) {
+        int temp = arr[i];
+        arr[i] = arr[n - 1 - i];
+        arr[n - 1 - i] = temp;
+    }
+}
+
+int main() {
+    int datos[4] = {1, 2, 3, 4};
+    invertir(datos, 4);
+    for (int i = 0; i < 4; i++) {
+        cout << datos[i] << " ";
+    }
+    cout << endl;   // 4 3 2 1
+    return 0;
+}
+```
+
+**Ejercicio 6.6.** Con el arreglo `{3, 7, 1, 9, 4}`, buscar 9 devuelve 3 y buscar 100 devuelve -1. Como `return` termina la función de inmediato, no hace falta `break`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int buscar(int arr[], int n, int valor) {
+    for (int i = 0; i < n; i++) {
+        if (arr[i] == valor) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+int main() {
+    int datos[5] = {3, 7, 1, 9, 4};
+    cout << buscar(datos, 5, 9) << endl;     // 3
+    cout << buscar(datos, 5, 100) << endl;   // -1
+    return 0;
+}
+```
+
+**Ejercicio 6.7.** Hay dos problemas:
+
+1. `suma` no está inicializada. Corrección: `int suma = 0;`.
+2. `i <= 4` visita los índices 0 a 4, pero el arreglo solo tiene 0 a 3. Corrección: `i < 4`.
+
+Con las correcciones, la salida es `Suma: 50`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int numeros[4] = {5, 10, 15, 20};
+    int suma = 0;
+
+    for (int i = 0; i < 4; i++) {
+        suma += numeros[i];
+    }
+
+    cout << "Suma: " << suma << endl;
+    return 0;
+}
+```
+
+## Unidad 7: Matrices (arreglos bidimensionales)
+
+**Ejercicio 7.1.** Con los valores de muestra, la salida son dos filas: `5 8` y `2 9`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int m[2][2] = {{5, 8}, {2, 9}};
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < 2; j++) {
+            cout << m[i][j] << " ";
+        }
+        cout << endl;
+    }
+    return 0;
+}
+```
+
+**Ejercicio 7.2.** La diagonal principal de la matriz 1 a 9 es `1 5 9`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int m[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+    for (int i = 0; i < 3; i++) {
+        cout << m[i][i] << " ";   // fila y columna tienen el mismo índice
+    }
+    cout << endl;
+    return 0;
+}
+```
+
+**Ejercicio 7.3.** La salida es `Columna 0: 5`, `Columna 1: 7` y `Columna 2: 9`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int m[2][3] = {{1, 2, 3}, {4, 5, 6}};
+    for (int j = 0; j < 3; j++) {
+        int sumaColumna = 0;
+        for (int i = 0; i < 2; i++) {
+            sumaColumna += m[i][j];
+        }
+        cout << "Columna " << j << ": " << sumaColumna << endl;
+    }
+    return 0;
+}
+```
+
+**Ejercicio 7.4.** Con la matriz de muestra, hay 4 valores mayores que 5: 7, 9, 6 y 8.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int m[3][3] = {{2, 7, 5}, {9, 1, 6}, {4, 8, 3}};
+    int cuenta = 0;
+
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            if (m[i][j] > 5) {
+                cuenta++;
+            }
+        }
+    }
+    cout << "Mayores que 5: " << cuenta << endl;
+    return 0;
+}
+```
+
+**Ejercicio 7.5.** Con `{{1, 2, 3}, {4, 5, 6}}`, la suma de todos los valores es `21`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int sumaMatriz(int m[][3], int filas) {
+    int suma = 0;
+    for (int i = 0; i < filas; i++) {
+        for (int j = 0; j < 3; j++) {
+            suma += m[i][j];
+        }
+    }
+    return suma;
+}
+
+int main() {
+    int m[2][3] = {{1, 2, 3}, {4, 5, 6}};
+    cout << "Suma: " << sumaMatriz(m, 2) << endl;   // 21
+    return 0;
+}
+```
+
+**Ejercicio 7.6.** Con la matriz 1 a 9, la transpuesta tiene como filas las columnas originales: `1 4 7`, `2 5 8` y `3 6 9`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+void imprimirTranspuesta(int m[][3]) {
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            cout << m[j][i] << " ";
+        }
+        cout << endl;
+    }
+}
+
+int main() {
+    int m[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+    imprimirTranspuesta(m);
+    return 0;
+}
+```
+
+**Ejercicio 7.7.** Hay dos problemas:
+
+1. `i <= 3` visita la fila 3, pero las filas válidas son 0, 1 y 2. Corrección: `i < 3`.
+2. `j < 3` ignora la columna 3. Corrección: `j < 4`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int main() {
+    int m[3][4];
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 4; j++) {
+            m[i][j] = i + j;
+        }
+    }
+    return 0;
+}
+```
+
+## Unidad 8: La biblioteca string
+
+**Ejercicio 8.1.** Con `Ana Lopez`, la salida es `9`. En `length()` cada letra con tilde cuenta como dos caracteres, así que un nombre como `José` puede dar un número mayor al que esperas.
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string nombreCompleto;
+    cout << "Escribe tu nombre completo: ";
+    getline(cin, nombreCompleto);
+    cout << "Caracteres: " << nombreCompleto.length() << endl;
+    return 0;
+}
+```
+
+**Ejercicio 8.2.** Con `Hola` y `Mundo`, la salida es `Hola Mundo`.
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string p1, p2;
+    cout << "Primera palabra: ";
+    cin >> p1;
+    cout << "Segunda palabra: ";
+    cin >> p2;
+
+    string resultado = p1 + " " + p2;
+    cout << resultado << endl;
+    return 0;
+}
+```
+
+**Ejercicio 8.3.** Si ambas contraseñas son iguales, la salida es `Coinciden`; si no, es `No coinciden`.
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string clave, confirmacion;
+    cout << "Contraseña: ";
+    cin >> clave;
+    cout << "Confirma la contraseña: ";
+    cin >> confirmacion;
+
+    if (clave == confirmacion) {
+        cout << "Coinciden" << endl;
+    } else {
+        cout << "No coinciden" << endl;
+    }
+    return 0;
+}
+```
+
+**Ejercicio 8.4.** Con `programacion`, la salida es `Vocales: 5`. Este código no cuenta las vocales con tilde; es una mejora posible para después.
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string palabra;
+    int vocales = 0;
+    cout << "Escribe una palabra: ";
+    cin >> palabra;
+
+    for (int i = 0; i < palabra.length(); i++) {
+        char c = palabra[i];
+        if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') {
+            vocales++;
+        }
+    }
+    cout << "Vocales: " << vocales << endl;
+    return 0;
+}
+```
+
+**Ejercicio 8.5.** Con `hola como estas`, la salida es `Espacios: 2`.
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string frase;
+    int espacios = 0;
+    cout << "Escribe una frase: ";
+    getline(cin, frase);
+
+    for (int i = 0; i < frase.length(); i++) {
+        if (frase[i] == ' ') {
+            espacios++;
+        }
+    }
+    cout << "Espacios: " << espacios << endl;
+    return 0;
+}
+```
+
+**Ejercicio 8.6.** Con `ana` la salida es `Es palíndromo`; con `reconocer` también; con `hola` es `No es palíndromo`. El ciclo llega solo a la mitad, porque cada comparación revisa dos letras a la vez.
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string palabra;
+    cout << "Escribe una palabra: ";
+    cin >> palabra;
+
+    bool esPalindromo = true;
+    int n = palabra.length();
+
+    for (int i = 0; i < n / 2; i++) {
+        if (palabra[i] != palabra[n - 1 - i]) {
+            esPalindromo = false;
+        }
+    }
+
+    if (esPalindromo) {
+        cout << "Es palíndromo" << endl;
+    } else {
+        cout << "No es palíndromo" << endl;
+    }
+    return 0;
+}
+```
+
+**Ejercicio 8.7.** Con `hola`, la salida es `aloh`. Como un `string` sí puede devolverse con `return`, esta función es posible, a diferencia de un arreglo.
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+string invertir(string s) {
+    string resultado = "";
+    for (int i = s.length() - 1; i >= 0; i--) {
+        resultado += s[i];
+    }
+    return resultado;
+}
+
+int main() {
+    cout << invertir("hola") << endl;   // aloh
+    return 0;
+}
+```
+
+**Ejercicio 8.8.** Hay dos problemas:
+
+1. `frase[10]` está fuera de rango. “Hola mundo” tiene 10 caracteres, así que sus índices van de 0 a 9. Corrección: `frase[9]`, que es `o`.
+2. Después de `cin >> nombre`, el salto de línea queda en el teclado. Entonces `getline` lee una línea vacía y sobrescribe `nombre`. Corrección: leer cada dato con `cin >>` en su propia variable.
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string frase = "Hola mundo";
+    cout << frase[9] << endl;      // o
+
+    string nombre, apellido;
+    cout << "Escribe tu nombre: ";
+    cin >> nombre;
+    cout << "Escribe tu apellido: ";
+    cin >> apellido;
+    return 0;
+}
+```
+
+## Unidad 9: La biblioteca cmath
+
+**Ejercicio 9.1.** Con 25, la salida es `5`. Usa números positivos: la raíz de un número negativo no es un número real.
+
+```cpp
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+    double n;
+    cout << "Número: ";
+    cin >> n;
+    cout << "Raíz cuadrada: " << sqrt(n) << endl;
+    return 0;
+}
+```
+
+**Ejercicio 9.2.** Con base 2 y exponente 3, la salida es `2^3 = 8`. Si el resultado es muy grande, `cout` puede mostrarlo en notación científica (por ejemplo, `1.04858e+06` para 2^20). Ese comportamiento es normal.
+
+```cpp
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+    int base, exponente;
+    cout << "Base: ";
+    cin >> base;
+    cout << "Exponente: ";
+    cin >> exponente;
+    cout << base << "^" << exponente << " = " << pow(base, exponente) << endl;
+    return 0;
+}
+```
+
+**Ejercicio 9.3.** Con radio 3, el área es `28.2743` y el perímetro es `18.8496`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+const double PI = 3.14159265358979;
+
+int main() {
+    double radio;
+    cout << "Radio: ";
+    cin >> radio;
+
+    double area = PI * radio * radio;
+    double perimetro = 2 * PI * radio;
+
+    cout << "Área: " << area << endl;
+    cout << "Perímetro: " << perimetro << endl;
+    return 0;
+}
+```
+
+**Ejercicio 9.4.** Con 4.35, la salida es `4` (floor) y `5` (ceil).
+
+```cpp
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+    double numero;
+    cout << "Número decimal: ";
+    cin >> numero;
+    cout << "Hacia abajo (floor): " << floor(numero) << endl;
+    cout << "Hacia arriba (ceil): " << ceil(numero) << endl;
+    return 0;
+}
+```
+
+**Ejercicio 9.5.** Con los puntos (0, 0) y (3, 4), la distancia es `5`.
+
+```cpp
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+    double x1, y1, x2, y2;
+    cout << "x1: ";
+    cin >> x1;
+    cout << "y1: ";
+    cin >> y1;
+    cout << "x2: ";
+    cin >> x2;
+    cout << "y2: ";
+    cin >> y2;
+
+    double dx = x2 - x1;
+    double dy = y2 - y1;
+    double distancia = sqrt(pow(dx, 2) + pow(dy, 2));
+
+    cout << "Distancia: " << distancia << endl;
+    return 0;
+}
+```
+
+**Ejercicio 9.6.** Hay dos problemas:
+
+1. `n / 2` divide enteros: 7 / 2 da 3, y `sqrt(3)` es 1.73, no 1.87. Corrección: `sqrt(n / 2.0)`, que calcula `sqrt(3.5)`, es decir, 1.87.
+2. `int raiz = sqrt(10);` guarda 3 y pierde la parte decimal. Corrección: `double raiz = sqrt(10);`.
+
+```cpp
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+int main() {
+    int n = 7;
+    cout << sqrt(n / 2.0) << endl;   // 1.87083
+
+    double raiz = sqrt(10);
+    cout << raiz << endl;            // 3.16228
+    return 0;
+}
+```
+
+## Unidad 10: Práctica integradora
+
+**Solución del proyecto completo.** Con los datos de ejemplo (Ana 85, Luis 92, Marta 58 y Pedro 74), la salida es: promedio 77.25, mejor nota Luis con 92, letras B, A, F y C, y 3 aprobados de 4.
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+char letra(int nota) {
+    if (nota >= 90) {
+        return 'A';
+    } else if (nota >= 80) {
+        return 'B';
+    } else if (nota >= 70) {
+        return 'C';
+    } else if (nota >= 60) {
+        return 'D';
+    } else {
+        return 'F';
+    }
+}
+
+int main() {
+    const int N = 4;
+    string nombres[N];
+    int notas[N];
+
+    for (int i = 0; i < N; i++) {
+        cout << "Nombre del estudiante " << i + 1 << ": ";
+        cin >> nombres[i];
+        cout << "Calificación (0 a 100): ";
+        cin >> notas[i];
+    }
+
+    double suma = 0;
+    int mejor = 0;
+    for (int i = 0; i < N; i++) {
+        suma += notas[i];
+        if (notas[i] > notas[mejor]) {
+            mejor = i;
+        }
+    }
+    double promedio = suma / N;
+
+    cout << "Promedio del grupo: " << promedio << endl;
+    cout << "Mejor nota: " << nombres[mejor] << " con " << notas[mejor] << endl;
+
+    for (int i = 0; i < N; i++) {
+        cout << nombres[i] << ": " << letra(notas[i]) << endl;
+    }
+
+    int aprobados = 0;
+    for (int i = 0; i < N; i++) {
+        if (notas[i] >= 60) {
+            aprobados++;
+        }
+    }
+    cout << "Aprobados: " << aprobados << " de " << N << endl;
+    return 0;
+}
+```
+
+**Solución del reto.** Las dos funciones nuevas van antes de `main`. La variable del promedio se llama `media`, porque el nombre `promedio` ya pertenece a la función.
+
+```cpp
+double promedio(int arr[], int n) {
+    double suma = 0;
+    for (int i = 0; i < n; i++) {
+        suma += arr[i];
+    }
+    return suma / n;
+}
+
+int indiceMaximo(int arr[], int n) {
+    int mejor = 0;
+    for (int i = 0; i < n; i++) {
+        if (arr[i] > arr[mejor]) {
+            mejor = i;
+        }
+    }
+    return mejor;
+}
+```
+
+En `main`, reemplaza el bloque de cálculo del promedio y del mejor estudiante por estas líneas. El resto del programa queda igual:
+
+```cpp
+double media = promedio(notas, N);
+int mejor = indiceMaximo(notas, N);
+
+cout << "Promedio del grupo: " << media << endl;
+cout << "Mejor nota: " << nombres[mejor] << " con " << notas[mejor] << endl;
+```

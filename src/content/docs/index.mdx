@@ -1,40 +1,30 @@
 ---
-title: Welcome to Starlight
-description: Get started building your docs site with Starlight.
-template: splash # Remove or comment out this line to display the site sidebar on this page.
-hero:
-  tagline: Congrats on setting up a new Starlight project!
-  image:
-    file: ../../assets/houston.webp
-  actions:
-    - text: Example Guide
-      link: /guides/example/
-      icon: right-arrow
-    - text: Read the Starlight docs
-      link: https://starlight.astro.build
-      icon: external
-      variant: minimal
+title: "Guía de repaso: fundamentos de C++"
+description: "Preparación previa a recursividad y programación orientada a objetos."
+tableOfContents: false
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import CourseOverview from '../../components/CourseOverview.astro';
 
-## Next steps
+<CourseOverview />
 
-<CardGrid stagger>
-	<Card title="Update content" icon="pencil">
-		Edit `src/content/docs/index.mdx` to see this page change.
-	</Card>
-	<Card title="Change page layout" icon="document">
-		Delete `template: splash` in `src/content/docs/index.mdx` to display a
-		sidebar on this page.
-	</Card>
-	<Card title="Add new content" icon="add-document">
-		Add Markdown or MDX files to `src/content/docs` to create new pages.
-	</Card>
-	<Card title="Configure your site" icon="setting">
-		Edit your `sidebar` and other config in `astro.config.mjs`.
-	</Card>
-	<Card title="Read the docs" icon="open-book">
-		Learn more in [the Starlight Docs](https://starlight.astro.build/).
-	</Card>
-</CardGrid>
+## Cómo trabajar con esta guía
+
+Te propongo esta forma de trabajar:
+
+1. Lee la explicación de cada unidad con calma y con el editor abierto.
+2. Escribe tú mismo cada ejemplo. No lo copies y pegues: al escribirlo, tu mente registra mejor la sintaxis.
+3. Compílalo y ejecútalo. Luego cambia un valor y observa qué pasa. Esa curiosidad es la forma más rápida de aprender.
+4. Resuelve los ejercicios en orden. Cada uno usa lo que ya aprendiste.
+5. Si un ejercicio te cuesta, intenta durante al menos 30 minutos. Después revisa la pista y, si hace falta, la solución del apéndice. Al final, vuelve a escribir la solución sin mirarla.
+
+Los ejercicios tienen tres niveles: ★ (básico), ★★ (intermedio) y ★★★ (reto). Si completas los de ★ sin dificultad, pasa a los de ★★.
+
+## Herramientas que necesitas
+
+- Un compilador de C++ compatible con C++17, por ejemplo `g++`.
+- Un editor de código o un IDE, por ejemplo Visual Studio Code o Code::Blocks.
+
+> **Nota:** Equivocarse es parte de programar. Cuando el compilador muestre un error, léelo completo: casi siempre indica el número de línea y el motivo. Un error de compilación es una pista, no un castigo.
+
+<p class="course-updated">Material actualizado el 25 oct 2026.</p>

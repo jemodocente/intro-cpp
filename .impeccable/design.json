@@ -1,0 +1,604 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-25T15:42:42.248435+00:00",
+  "title": "Design System: Fundamentos de C++",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#fbfaf6",
+        "tonalRamp": [
+          "oklch(15% 0.0054 95.10)",
+          "oklch(26% 0.0054 95.10)",
+          "oklch(37% 0.0054 95.10)",
+          "oklch(49% 0.0054 95.10)",
+          "oklch(60% 0.0054 95.10)",
+          "oklch(72% 0.0054 95.10)",
+          "oklch(84% 0.0054 95.10)",
+          "oklch(95% 0.0054 95.10)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#233648",
+        "tonalRamp": [
+          "oklch(15% 0.0405 247.85)",
+          "oklch(26% 0.0405 247.85)",
+          "oklch(37% 0.0405 247.85)",
+          "oklch(49% 0.0405 247.85)",
+          "oklch(60% 0.0405 247.85)",
+          "oklch(72% 0.0405 247.85)",
+          "oklch(84% 0.0405 247.85)",
+          "oklch(95% 0.0405 247.85)"
+        ]
+      },
+      "body-ink": {
+        "role": "neutral",
+        "displayName": "Body Ink",
+        "canonical": "#3e4b55",
+        "tonalRamp": [
+          "oklch(15% 0.0237 241.30)",
+          "oklch(26% 0.0237 241.30)",
+          "oklch(37% 0.0237 241.30)",
+          "oklch(49% 0.0237 241.30)",
+          "oklch(60% 0.0237 241.30)",
+          "oklch(72% 0.0237 241.30)",
+          "oklch(84% 0.0237 241.30)",
+          "oklch(95% 0.0237 241.30)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Accent",
+        "canonical": "#24566b",
+        "tonalRamp": [
+          "oklch(15% 0.0636 228.55)",
+          "oklch(26% 0.0636 228.55)",
+          "oklch(37% 0.0636 228.55)",
+          "oklch(49% 0.0636 228.55)",
+          "oklch(60% 0.0636 228.55)",
+          "oklch(72% 0.0636 228.55)",
+          "oklch(84% 0.0636 228.55)",
+          "oklch(95% 0.0636 228.55)"
+        ]
+      },
+      "accent-high": {
+        "role": "primary",
+        "displayName": "Accent High",
+        "canonical": "#1b4559",
+        "tonalRamp": [
+          "oklch(15% 0.0576 231.94)",
+          "oklch(26% 0.0576 231.94)",
+          "oklch(37% 0.0576 231.94)",
+          "oklch(49% 0.0576 231.94)",
+          "oklch(60% 0.0576 231.94)",
+          "oklch(72% 0.0576 231.94)",
+          "oklch(84% 0.0576 231.94)",
+          "oklch(95% 0.0576 231.94)"
+        ]
+      },
+      "accent-low": {
+        "role": "primary",
+        "displayName": "Accent Low",
+        "canonical": "#e1ecec",
+        "tonalRamp": [
+          "oklch(15% 0.0117 196.96)",
+          "oklch(26% 0.0117 196.96)",
+          "oklch(37% 0.0117 196.96)",
+          "oklch(49% 0.0117 196.96)",
+          "oklch(60% 0.0117 196.96)",
+          "oklch(72% 0.0117 196.96)",
+          "oklch(84% 0.0117 196.96)",
+          "oklch(95% 0.0117 196.96)"
+        ]
+      },
+      "sidebar": {
+        "role": "neutral",
+        "displayName": "Sidebar",
+        "canonical": "#f2f2eb",
+        "tonalRamp": [
+          "oklch(15% 0.0093 106.57)",
+          "oklch(26% 0.0093 106.57)",
+          "oklch(37% 0.0093 106.57)",
+          "oklch(49% 0.0093 106.57)",
+          "oklch(60% 0.0093 106.57)",
+          "oklch(72% 0.0093 106.57)",
+          "oklch(84% 0.0093 106.57)",
+          "oklch(95% 0.0093 106.57)"
+        ]
+      },
+      "inline-code": {
+        "role": "neutral",
+        "displayName": "Inline Code",
+        "canonical": "#e9eeea",
+        "tonalRamp": [
+          "oklch(15% 0.0075 151.89)",
+          "oklch(26% 0.0075 151.89)",
+          "oklch(37% 0.0075 151.89)",
+          "oklch(49% 0.0075 151.89)",
+          "oklch(60% 0.0075 151.89)",
+          "oklch(72% 0.0075 151.89)",
+          "oklch(84% 0.0075 151.89)",
+          "oklch(95% 0.0075 151.89)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#f0f2eb",
+        "tonalRamp": [
+          "oklch(15% 0.0095 119.58)",
+          "oklch(26% 0.0095 119.58)",
+          "oklch(37% 0.0095 119.58)",
+          "oklch(49% 0.0095 119.58)",
+          "oklch(60% 0.0095 119.58)",
+          "oklch(72% 0.0095 119.58)",
+          "oklch(84% 0.0095 119.58)",
+          "oklch(95% 0.0095 119.58)"
+        ]
+      },
+      "active": {
+        "role": "neutral",
+        "displayName": "Active",
+        "canonical": "#dfe8e4",
+        "tonalRamp": [
+          "oklch(15% 0.0110 167.78)",
+          "oklch(26% 0.0110 167.78)",
+          "oklch(37% 0.0110 167.78)",
+          "oklch(49% 0.0110 167.78)",
+          "oklch(60% 0.0110 167.78)",
+          "oklch(72% 0.0110 167.78)",
+          "oklch(84% 0.0110 167.78)",
+          "oklch(95% 0.0110 167.78)"
+        ]
+      },
+      "course-ink": {
+        "role": "primary",
+        "displayName": "Course Ink",
+        "canonical": "#233f50",
+        "tonalRamp": [
+          "oklch(15% 0.0451 236.63)",
+          "oklch(26% 0.0451 236.63)",
+          "oklch(37% 0.0451 236.63)",
+          "oklch(49% 0.0451 236.63)",
+          "oklch(60% 0.0451 236.63)",
+          "oklch(72% 0.0451 236.63)",
+          "oklch(84% 0.0451 236.63)",
+          "oklch(95% 0.0451 236.63)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#5d6f74",
+        "tonalRamp": [
+          "oklch(15% 0.0229 216.38)",
+          "oklch(26% 0.0229 216.38)",
+          "oklch(37% 0.0229 216.38)",
+          "oklch(49% 0.0229 216.38)",
+          "oklch(60% 0.0229 216.38)",
+          "oklch(72% 0.0229 216.38)",
+          "oklch(84% 0.0229 216.38)",
+          "oklch(95% 0.0229 216.38)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#6b898b",
+        "tonalRamp": [
+          "oklch(15% 0.0341 201.36)",
+          "oklch(26% 0.0341 201.36)",
+          "oklch(37% 0.0341 201.36)",
+          "oklch(49% 0.0341 201.36)",
+          "oklch(60% 0.0341 201.36)",
+          "oklch(72% 0.0341 201.36)",
+          "oklch(84% 0.0341 201.36)",
+          "oklch(95% 0.0341 201.36)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#dce0d8",
+        "tonalRamp": [
+          "oklch(15% 0.0116 128.60)",
+          "oklch(26% 0.0116 128.60)",
+          "oklch(37% 0.0116 128.60)",
+          "oklch(49% 0.0116 128.60)",
+          "oklch(60% 0.0116 128.60)",
+          "oklch(72% 0.0116 128.60)",
+          "oklch(84% 0.0116 128.60)",
+          "oklch(95% 0.0116 128.60)"
+        ]
+      },
+      "dark-paper": {
+        "role": "neutral",
+        "displayName": "Dark Paper",
+        "canonical": "#16212b",
+        "tonalRamp": [
+          "oklch(15% 0.0248 246.46)",
+          "oklch(26% 0.0248 246.46)",
+          "oklch(37% 0.0248 246.46)",
+          "oklch(49% 0.0248 246.46)",
+          "oklch(60% 0.0248 246.46)",
+          "oklch(72% 0.0248 246.46)",
+          "oklch(84% 0.0248 246.46)",
+          "oklch(95% 0.0248 246.46)"
+        ]
+      },
+      "dark-ink": {
+        "role": "neutral",
+        "displayName": "Dark Ink",
+        "canonical": "#edf1f4",
+        "tonalRamp": [
+          "oklch(15% 0.0059 239.82)",
+          "oklch(26% 0.0059 239.82)",
+          "oklch(37% 0.0059 239.82)",
+          "oklch(49% 0.0059 239.82)",
+          "oklch(60% 0.0059 239.82)",
+          "oklch(72% 0.0059 239.82)",
+          "oklch(84% 0.0059 239.82)",
+          "oklch(95% 0.0059 239.82)"
+        ]
+      },
+      "dark-body-ink": {
+        "role": "neutral",
+        "displayName": "Dark Body Ink",
+        "canonical": "#c3ced5",
+        "tonalRamp": [
+          "oklch(15% 0.0155 235.42)",
+          "oklch(26% 0.0155 235.42)",
+          "oklch(37% 0.0155 235.42)",
+          "oklch(49% 0.0155 235.42)",
+          "oklch(60% 0.0155 235.42)",
+          "oklch(72% 0.0155 235.42)",
+          "oklch(84% 0.0155 235.42)",
+          "oklch(95% 0.0155 235.42)"
+        ]
+      },
+      "dark-accent": {
+        "role": "primary",
+        "displayName": "Dark Accent",
+        "canonical": "#8bc6d8",
+        "tonalRamp": [
+          "oklch(15% 0.0657 218.82)",
+          "oklch(26% 0.0657 218.82)",
+          "oklch(37% 0.0657 218.82)",
+          "oklch(49% 0.0657 218.82)",
+          "oklch(60% 0.0657 218.82)",
+          "oklch(72% 0.0657 218.82)",
+          "oklch(84% 0.0657 218.82)",
+          "oklch(95% 0.0657 218.82)"
+        ]
+      },
+      "dark-accent-high": {
+        "role": "primary",
+        "displayName": "Dark Accent High",
+        "canonical": "#b8dfeb",
+        "tonalRamp": [
+          "oklch(15% 0.0440 218.41)",
+          "oklch(26% 0.0440 218.41)",
+          "oklch(37% 0.0440 218.41)",
+          "oklch(49% 0.0440 218.41)",
+          "oklch(60% 0.0440 218.41)",
+          "oklch(72% 0.0440 218.41)",
+          "oklch(84% 0.0440 218.41)",
+          "oklch(95% 0.0440 218.41)"
+        ]
+      },
+      "dark-accent-low": {
+        "role": "primary",
+        "displayName": "Dark Accent Low",
+        "canonical": "#213f4d",
+        "tonalRamp": [
+          "oklch(15% 0.0434 229.84)",
+          "oklch(26% 0.0434 229.84)",
+          "oklch(37% 0.0434 229.84)",
+          "oklch(49% 0.0434 229.84)",
+          "oklch(60% 0.0434 229.84)",
+          "oklch(72% 0.0434 229.84)",
+          "oklch(84% 0.0434 229.84)",
+          "oklch(95% 0.0434 229.84)"
+        ]
+      },
+      "dark-link": {
+        "role": "primary",
+        "displayName": "Dark Link",
+        "canonical": "#a4d5e3",
+        "tonalRamp": [
+          "oklch(15% 0.0544 217.18)",
+          "oklch(26% 0.0544 217.18)",
+          "oklch(37% 0.0544 217.18)",
+          "oklch(49% 0.0544 217.18)",
+          "oklch(60% 0.0544 217.18)",
+          "oklch(72% 0.0544 217.18)",
+          "oklch(84% 0.0544 217.18)",
+          "oklch(95% 0.0544 217.18)"
+        ]
+      },
+      "dark-sidebar": {
+        "role": "neutral",
+        "displayName": "Dark Sidebar",
+        "canonical": "#192630",
+        "tonalRamp": [
+          "oklch(15% 0.0260 242.05)",
+          "oklch(26% 0.0260 242.05)",
+          "oklch(37% 0.0260 242.05)",
+          "oklch(49% 0.0260 242.05)",
+          "oklch(60% 0.0260 242.05)",
+          "oklch(72% 0.0260 242.05)",
+          "oklch(84% 0.0260 242.05)",
+          "oklch(95% 0.0260 242.05)"
+        ]
+      },
+      "dark-inline-code": {
+        "role": "neutral",
+        "displayName": "Dark Inline Code",
+        "canonical": "#263b49",
+        "tonalRamp": [
+          "oklch(15% 0.0363 238.42)",
+          "oklch(26% 0.0363 238.42)",
+          "oklch(37% 0.0363 238.42)",
+          "oklch(49% 0.0363 238.42)",
+          "oklch(60% 0.0363 238.42)",
+          "oklch(72% 0.0363 238.42)",
+          "oklch(84% 0.0363 238.42)",
+          "oklch(95% 0.0363 238.42)"
+        ]
+      },
+      "dark-surface": {
+        "role": "neutral",
+        "displayName": "Dark Surface",
+        "canonical": "#1c2c37",
+        "tonalRamp": [
+          "oklch(15% 0.0295 239.17)",
+          "oklch(26% 0.0295 239.17)",
+          "oklch(37% 0.0295 239.17)",
+          "oklch(49% 0.0295 239.17)",
+          "oklch(60% 0.0295 239.17)",
+          "oklch(72% 0.0295 239.17)",
+          "oklch(84% 0.0295 239.17)",
+          "oklch(95% 0.0295 239.17)"
+        ]
+      },
+      "dark-active": {
+        "role": "neutral",
+        "displayName": "Dark Active",
+        "canonical": "#29424f",
+        "tonalRamp": [
+          "oklch(15% 0.0381 231.88)",
+          "oklch(26% 0.0381 231.88)",
+          "oklch(37% 0.0381 231.88)",
+          "oklch(49% 0.0381 231.88)",
+          "oklch(60% 0.0381 231.88)",
+          "oklch(72% 0.0381 231.88)",
+          "oklch(84% 0.0381 231.88)",
+          "oklch(95% 0.0381 231.88)"
+        ]
+      },
+      "dark-course-ink": {
+        "role": "primary",
+        "displayName": "Dark Course Ink",
+        "canonical": "#c9e3ec",
+        "tonalRamp": [
+          "oklch(15% 0.0302 220.60)",
+          "oklch(26% 0.0302 220.60)",
+          "oklch(37% 0.0302 220.60)",
+          "oklch(49% 0.0302 220.60)",
+          "oklch(60% 0.0302 220.60)",
+          "oklch(72% 0.0302 220.60)",
+          "oklch(84% 0.0302 220.60)",
+          "oklch(95% 0.0302 220.60)"
+        ]
+      },
+      "dark-muted": {
+        "role": "neutral",
+        "displayName": "Dark Muted",
+        "canonical": "#a4b5bf",
+        "tonalRamp": [
+          "oklch(15% 0.0237 233.47)",
+          "oklch(26% 0.0237 233.47)",
+          "oklch(37% 0.0237 233.47)",
+          "oklch(49% 0.0237 233.47)",
+          "oklch(60% 0.0237 233.47)",
+          "oklch(72% 0.0237 233.47)",
+          "oklch(84% 0.0237 233.47)",
+          "oklch(95% 0.0237 233.47)"
+        ]
+      },
+      "dark-rule": {
+        "role": "neutral",
+        "displayName": "Dark Rule",
+        "canonical": "#617984",
+        "tonalRamp": [
+          "oklch(15% 0.0328 227.49)",
+          "oklch(26% 0.0328 227.49)",
+          "oklch(37% 0.0328 227.49)",
+          "oklch(49% 0.0328 227.49)",
+          "oklch(60% 0.0328 227.49)",
+          "oklch(72% 0.0328 227.49)",
+          "oklch(84% 0.0328 227.49)",
+          "oklch(95% 0.0328 227.49)"
+        ]
+      },
+      "dark-hairline": {
+        "role": "neutral",
+        "displayName": "Dark Hairline",
+        "canonical": "#34434e",
+        "tonalRamp": [
+          "oklch(15% 0.0271 240.23)",
+          "oklch(26% 0.0271 240.23)",
+          "oklch(37% 0.0271 240.23)",
+          "oklch(49% 0.0271 240.23)",
+          "oklch(60% 0.0271 240.23)",
+          "oklch(72% 0.0271 240.23)",
+          "oklch(84% 0.0271 240.23)",
+          "oklch(95% 0.0271 240.23)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Título de portada."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Título de lección o consulta."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Secciones de lectura."
+      },
+      "subsection": {
+        "displayName": "Subsection",
+        "purpose": "Subsecciones."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corriente de estudio."
+      },
+      "unit-title": {
+        "displayName": "Unit Title",
+        "purpose": "Nombre de unidad en el índice."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Contexto de página y unidad."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Ejemplos de programación."
+      }
+    },
+    "shadows": [
+      {
+        "name": "content-flat",
+        "value": "none",
+        "purpose": "Marcos de Expressive Code y enlaces de paginación."
+      }
+    ],
+    "motion": [
+      {
+        "name": "action-color",
+        "value": "background-color 180ms ease",
+        "purpose": "Hover de la acción de comienzo."
+      },
+      {
+        "name": "unit-arrow",
+        "value": "transform 200ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Avance de 3px en la flecha de unidad al hover."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "none",
+        "purpose": "Sin transiciones cuando prefers-reduced-motion es reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide-header",
+        "value": "(min-width: 72rem)"
+      },
+      {
+        "name": "stack-intro",
+        "value": "(max-width: 79.99rem)"
+      },
+      {
+        "name": "mobile",
+        "value": "(max-width: 49.99rem)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Acción de comienzo",
+      "kind": "button",
+      "refersTo": "course-start",
+      "description": "Enlace de inicio con relleno semántico e icono SVG.",
+      "html": "<a class=\"ds-start\" href=\"/unidad-1-primer-programa/\">Comenzar el repaso<svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5 12h14m-6-6 6 6-6 6\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ".ds-start{display:inline-flex;align-items:center;justify-content:space-between;gap:1.2rem;padding:.8rem 1.1rem;background:var(--course-ink,#233f50);color:var(--sl-color-bg,#fbfaf6);border-radius:4px;text-decoration:none;font-family:var(--sl-font,\"Avenir Next\",\"Segoe UI\",sans-serif);font-size:.875rem;font-weight:600;transition:background-color 180ms ease}.ds-start:hover{background:var(--sl-color-text-accent,#24566b);color:var(--sl-color-bg,#fbfaf6)}.ds-start:focus-visible {outline:2px solid var(--sl-color-text-accent,#24566b);outline-offset:4px;}@media(prefers-reduced-motion:reduce){.ds-start{transition:none}}"
+    },
+    {
+      "name": "Fila de unidad",
+      "kind": "nav",
+      "refersTo": "unit-row",
+      "description": "Índice de lectura con número, descripción y avance.",
+      "html": "<div class=\"ds-unit\"><a href=\"/unidad-1-primer-programa/\"><span class=\"ds-number\">01</span><span class=\"ds-description\"><strong>Tu primer programa</strong><span>Estructura, compilación y entrada/salida</span></span><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5 12h14m-6-6 6 6-6 6\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a></div>",
+      "css": ".ds-unit{border-block:1px solid var(--sl-color-hairline,#dce0d8);font-family:var(--sl-font,\"Avenir Next\",\"Segoe UI\",sans-serif)}.ds-unit a{display:flex;gap:1rem;align-items:center;padding:1.05rem .3rem;color:var(--sl-color-white,#233648);text-decoration:none}.ds-number{font-family:var(--sl-font-mono,\"SFMono-Regular\",Consolas,monospace);font-size:.8rem;color:var(--course-muted,#5d6f74);align-self:start;padding-top:.1rem;font-variant-numeric:tabular-nums}.ds-description{display:flex;flex-direction:column;flex:1;gap:.2rem;min-width:0}.ds-description strong{font-size:.91rem;font-weight:600;line-height:1.45}.ds-description>span{font-size:.75rem;line-height:1.5;color:var(--course-muted,#5d6f74)}.ds-unit svg{flex-shrink:0;color:var(--course-rule,#6b898b);transition:transform 200ms cubic-bezier(.16,1,.3,1)}.ds-unit a:hover{background:var(--course-surface,#f0f2eb);color:var(--sl-color-text-accent,#24566b)}.ds-unit a:hover svg{transform:translateX(3px);color:var(--sl-color-text-accent,#24566b)}.ds-unit a:focus-visible {outline:2px solid var(--sl-color-text-accent,#24566b);outline-offset:4px;}@media(prefers-reduced-motion:reduce){.ds-unit svg{transition:none}}"
+    },
+    {
+      "name": "Navegación lateral activa",
+      "kind": "nav",
+      "refersTo": "sidebar-current",
+      "description": "Enlace de página actual con estado activo persistente.",
+      "html": "<nav class=\"ds-sidebar\" aria-label=\"Unidades\"><a href=\"/\" aria-current=\"page\">Bienvenida</a><a href=\"/unidad-1-primer-programa/\">Unidad 1: Tu primer programa</a></nav>",
+      "css": ".ds-sidebar{display:grid;gap:.25rem;font-family:var(--sl-font,\"Avenir Next\",\"Segoe UI\",sans-serif)}.ds-sidebar a{padding:.6rem .7rem;border-radius:4px;font-size:.82rem;line-height:1.5;color:var(--sl-color-text,#3e4b55);text-decoration:none}.ds-sidebar a:hover{background:var(--course-surface,#f0f2eb)}.ds-sidebar a[aria-current=page]{background:var(--course-active,#dfe8e4);color:var(--course-ink,#233f50);font-weight:700}.ds-sidebar a:focus-visible {outline:2px solid var(--sl-color-text-accent,#24566b);outline-offset:4px;}"
+    },
+    {
+      "name": "Marca del curso",
+      "kind": "custom",
+      "refersTo": "brand-mark",
+      "description": "Enlace de identidad con monograma y subtítulo.",
+      "html": "<a class=\"ds-brand\" href=\"/\"><span class=\"ds-mark\" aria-hidden=\"true\">C<span>++</span></span><span class=\"ds-name\">Fundamentos de C++<small>Guía de estudio y práctica</small></span></a>",
+      "css": ".ds-brand{display:flex;align-items:center;gap:.8rem;text-decoration:none;color:var(--sl-color-white,#233648);font-family:var(--sl-font,\"Avenir Next\",\"Segoe UI\",sans-serif);min-width:0}.ds-mark{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:2.65rem;height:2.65rem;background:var(--course-ink,#233f50);color:var(--sl-color-bg,#fbfaf6);border-radius:4px;font-family:var(--sl-font-mono,\"SFMono-Regular\",Consolas,monospace);font-size:1.1rem;font-weight:600;letter-spacing:-.04em}.ds-mark span{font-size:.85rem}.ds-name{font-size:.95rem;font-weight:650;line-height:1.5;white-space:nowrap}.ds-name small{display:block;font-size:.72rem;font-weight:400;color:var(--course-muted,#5d6f74)}.ds-brand:focus-visible {outline:2px solid var(--sl-color-text-accent,#24566b);outline-offset:4px;}"
+    },
+    {
+      "name": "Título de lección",
+      "kind": "custom",
+      "description": "Título editorial con contexto de unidad y regla inferior.",
+      "html": "<header class=\"ds-title\"><h1>Tu primer programa</h1><div class=\"ds-meta\"><span>Unidad 01</span><span>Fundamentos de C++</span></div></header>",
+      "css": ".ds-title{padding-bottom:1.75rem;border-bottom:1px solid var(--course-rule,#6b898b)}.ds-title h1{font-family:var(--course-heading-font,\"Literata\",Georgia,serif);font-size:clamp(2.1rem,3.5vw,3.15rem);font-weight:520;line-height:1.2;letter-spacing:-.035em;text-wrap:balance;color:var(--sl-color-white,#233648);margin:0}.ds-meta{display:flex;flex-wrap:wrap;gap:.55rem 1.5rem;color:var(--course-muted,#5d6f74);font-family:var(--sl-font,\"Avenir Next\",\"Segoe UI\",sans-serif);font-size:.78rem;margin-top:1.25rem}.ds-meta span+span{position:relative}.ds-meta span+span:before{content:\"\";position:absolute;top:.5em;left:-.8rem;width:3px;height:3px;border-radius:50%;background:var(--course-rule,#6b898b)}"
+    },
+    {
+      "name": "Paginación de lección",
+      "kind": "nav",
+      "refersTo": "pagination",
+      "description": "Enlace de continuación con contenedor de borde fino.",
+      "html": "<a class=\"ds-pagination\" href=\"/unidad-2-variables-y-operadores/\"><span>Siguiente</span><strong>Variables y operadores</strong></a>",
+      "css": ".ds-pagination{display:flex;flex-direction:column;gap:.5rem;border:1px solid var(--sl-color-hairline,#dce0d8);padding:1.15rem 1.3rem;border-radius:6px;box-shadow:none;color:var(--sl-color-text-accent,#24566b);text-decoration:none;font-family:var(--sl-font,\"Avenir Next\",\"Segoe UI\",sans-serif)}.ds-pagination strong{font-size:1rem}.ds-pagination:hover{background:var(--course-surface,#f0f2eb);border-color:var(--course-rule,#6b898b)}.ds-pagination:focus-visible {outline:2px solid var(--sl-color-text-accent,#24566b);outline-offset:4px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Manual universitario de programación",
+    "overview": "El sistema toma la forma de un manual universitario de programación: títulos de lectura editorial, cuerpo sans y ejemplos en monoespaciada. El fondo cálido y la tinta azul sostienen páginas densas sin convertir cada bloque en una tarjeta.\n\nLa misma jerarquía funciona sobre papel oscuro. Los estados activos y las superficies de consulta cambian de tono; la estructura, los divisores y las familias tipográficas se mantienen. Las rutas, búsqueda, navegación y controles de tema pertenecen al marco de Starlight.",
+    "keyCharacteristics": [
+      "Jerarquía editorial con Literata local y cuerpo sans.",
+      "Paleta de papel y tinta azul con equivalentes oscuros.",
+      "Filas, divisores finos y superficies planas para contenido de estudio.",
+      "Navegación persistente en escritorio y menú nativo en móvil."
+    ],
+    "rules": [
+      {
+        "name": "The Semantic Theme Rule",
+        "body": "Aplicar los colores mediante las variables semánticas del CSS; cada superficie nueva debe conservar su jerarquía en claro y oscuro.",
+        "section": "colors"
+      },
+      {
+        "name": "The Reading Hierarchy Rule",
+        "body": "Reservar Literata para títulos y secciones; usar sans para explicación y navegación, y monoespaciada para código, salida y numeración de unidades.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Content Rule",
+        "body": "Distinguir los bloques de lectura mediante tono, espacio y líneas antes de añadir elevación; los marcos de código y la paginación no llevan sombra.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do reutilizar las variables semánticas para que claro y oscuro sigan siendo equivalentes.",
+      "Do conservar foco visible, texto de controles completo y estados activos además del hover.",
+      "Do mantener el contenido en orden de lectura cuando las columnas pasan a una sola.",
+      "Do reutilizar los componentes y las rutas de Starlight para búsqueda, tema, código y navegación."
+    ],
+    "donts": [
+      "Don't sustituir Literata por una fuente de sistema para los títulos editoriales.",
+      "Don't convertir las filas del temario en tarjetas elevadas; su forma implementada depende de líneas y continuidad.",
+      "Don't usar mayúsculas espaciadas como un adorno sobre los títulos; las mayúsculas existentes identifican grupos del menú.",
+      "Don't introducir movimiento obligatorio: la preferencia de movimiento reducido elimina las transiciones."
+    ]
+  }
+}
