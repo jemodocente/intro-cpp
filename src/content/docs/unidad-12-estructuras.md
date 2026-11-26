@@ -326,7 +326,7 @@ int main() {
 Total: 2h 16m 15s
 ```
 
-> **Nota:** En la Unidad 13 (Introducción a punteros) verás cómo modificar el `struct` original directamente desde una función sin copiarlo.
+> **Nota:** En la [Unidad 13, sección 13.6](../unidad-13-punteros/#136-punteros-a-structs-y-el-operador--) verás cómo modificar el `struct` original directamente desde una función sin copiarlo.
 
 #### Pasar arreglos de structs
 

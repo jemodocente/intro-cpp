@@ -1687,3 +1687,192 @@ int main() {
     return 0;
 }
 ```
+
+## Unidad 13: Introducción a punteros
+
+**Ejercicio 13.1.** La salida es `a = 8, b = 20, *p = 20`.
+
+Traza paso a paso:
+
+1. `int a = 5; int b = 12; int* p = &a;` → `p` apunta a `a` (`5`).
+2. `*p = 8;` → modifica el valor al que apunta `p`, así que `a` pasa a valer `8`.
+3. `p = &b;` → ahora `p` apunta a `b` (`12`); `a` sigue valiendo `8`.
+4. `*p += a;` → suma `a` (`8`) al valor apuntado por `p` (`b`), así que `b` pasa a valer `20` (y `*p` también vale `20`).
+
+**Ejercicio 13.2.** Con `{14, 3, 27, 9, 18}`, la salida es `Máximo: 27` y `Mínimo: 3`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+void maxMin(int* v, int n, int* max, int* min) {
+    *max = v[0];
+    *min = v[0];
+    for (int i = 1; i < n; i++) {
+        if (v[i] > *max) {
+            *max = v[i];
+        }
+        if (v[i] < *min) {
+            *min = v[i];
+        }
+    }
+}
+
+int main() {
+    int datos[5] = {14, 3, 27, 9, 18};
+    int mayor, menor;
+
+    maxMin(datos, 5, &mayor, &menor);
+
+    cout << "Máximo: " << mayor << endl;
+    cout << "Mínimo: " << menor << endl;
+    return 0;
+}
+```
+
+**Ejercicio 13.3.** Con `{4, 7, 2, 9}`, la salida es `8 14 4 18`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+void duplicar(int* v, int n) {
+    int* p = v;
+    for (int i = 0; i < n; i++) {
+        *p *= 2;
+        p++;
+    }
+}
+
+int main() {
+    int datos[4] = {4, 7, 2, 9};
+    duplicar(datos, 4);
+
+    for (int i = 0; i < 4; i++) {
+        cout << datos[i] << " ";
+    }
+    cout << endl;
+    return 0;
+}
+```
+
+**Ejercicio 13.4.** Con las fechas `14 5 2006` y `20 11 2005`, imprime ambas fechas y muestra `La primera fecha NO es anterior a la segunda.`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+struct Fecha {
+    int dia;
+    int mes;
+    int anio;
+};
+
+void leerFecha(Fecha* f) {
+    cout << "Día, mes y año: ";
+    cin >> f->dia >> f->mes >> f->anio;
+}
+
+void imprimirFecha(Fecha* f) {
+    cout << f->dia << "/" << f->mes << "/" << f->anio;
+}
+
+bool esAnterior(Fecha* a, Fecha* b) {
+    if (a->anio != b->anio) {
+        return a->anio < b->anio;
+    }
+    if (a->mes != b->mes) {
+        return a->mes < b->mes;
+    }
+    return a->dia < b->dia;
+}
+
+int main() {
+    Fecha f1, f2;
+    leerFecha(&f1);
+    leerFecha(&f2);
+
+    cout << "Fecha 1: ";
+    imprimirFecha(&f1);
+    cout << endl;
+
+    cout << "Fecha 2: ";
+    imprimirFecha(&f2);
+    cout << endl;
+
+    if (esAnterior(&f1, &f2)) {
+        cout << "La primera fecha es anterior a la segunda." << endl;
+    } else {
+        cout << "La primera fecha NO es anterior a la segunda." << endl;
+    }
+    return 0;
+}
+```
+
+**Ejercicio 13.5.** Al encontrar `30`, lo reemplaza por `99` y el arreglo queda `10 25 99 45 50`; luego informa que `12` no se encontró.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int* buscar(int* v, int n, int valor) {
+    for (int i = 0; i < n; i++) {
+        if (*(v + i) == valor) {
+            return v + i;
+        }
+    }
+    return nullptr;
+}
+
+int main() {
+    int datos[5] = {10, 25, 30, 45, 50};
+
+    int* res = buscar(datos, 5, 30);
+    if (res != nullptr) {
+        *res = 99;
+    }
+
+    for (int i = 0; i < 5; i++) {
+        cout << datos[i] << " ";
+    }
+    cout << endl;
+
+    int* otro = buscar(datos, 5, 12);
+    if (otro == nullptr) {
+        cout << "12 no se encontró en el arreglo." << endl;
+    }
+    return 0;
+}
+```
+
+**Ejercicio 13.6.** Hay dos errores:
+
+1. Dentro de `subirNota`, `e` es un puntero (`Estudiante*`), por lo que `e.nota` no compila. Corrección: usar el operador flecha `e->nota += puntos;`.
+2. En `main`, `p` vale `nullptr` y se pasa directamente a `subirNota(p, 5)`, lo que intenta desreferenciar un puntero nulo y hace que el programa falle al ejecutarse. Corrección: apuntar `p` a `ana` (`Estudiante* p = &ana;`) o llamar directamente a `subirNota(&ana, 5);`.
+
+Programa corregido (salida: `Ana: 85`):
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Estudiante {
+    string nombre;
+    int nota;
+};
+
+void subirNota(Estudiante* e, int puntos) {
+    if (e != nullptr) {
+        e->nota += puntos;
+    }
+}
+
+int main() {
+    Estudiante ana = {"Ana", 80};
+    Estudiante* p = &ana;
+    subirNota(p, 5);
+    cout << ana.nombre << ": " << ana.nota << endl;
+    return 0;
+}
+```

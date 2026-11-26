@@ -111,7 +111,7 @@ Observa tres cosas:
 2. El arreglo no sabe cuántas casillas tiene, así que el tamaño viaja en otro parámetro.
 3. A diferencia de un `int` (sección 5.3), el arreglo original sí cambia. La función trabaja directamente sobre las casillas originales, no sobre una copia.
 
-Más adelante entenderás por qué ocurre esto al estudiar punteros.
+En [Unidad 13, sección 13.5](../unidad-13-punteros/#135-punteros-y-arreglos) entenderás por qué ocurre esto al estudiar punteros.
 
 ### 6.7 Trampas comunes
 

@@ -121,7 +121,7 @@ _Pista:_ el operador `%` te ayuda a saber si un número es par.
 
 ★★ **Ejercicio 5.4.** Escribe `int factorial(int n)`, que calcule el factorial de `n` con un ciclo. Llámala desde `main` con el valor 5 y muestra el resultado.
 
-★★★ **Ejercicio 5.5. Predicción y análisis.** Escribe una función `void intercambiar(int a, int b)` que intente intercambiar dos valores. Llámala desde `main` con `x = 4` y `y = 9`. Después de la llamada, ¿cambiaron `x` y `y`? Explica por qué, usando la idea de paso por valor. Por ahora no intentes arreglarla: la solución real se verá al estudiar punteros.
+★★★ **Ejercicio 5.5. Predicción y análisis.** Escribe una función `void intercambiar(int a, int b)` que intente intercambiar dos valores. Llámala desde `main` con `x = 4` y `y = 9`. Después de la llamada, ¿cambiaron `x` y `y`? Explica por qué, usando la idea de paso por valor. Por ahora no intentes arreglarla: la solución real está en [Unidad 13, sección 13.4](../unidad-13-punteros/#134-paso-por-referencia-con-punteros).
 
 ★★★ **Ejercicio 5.6. Caza de errores.** El siguiente programa tiene dos problemas. Encuéntralos y explícalos.
 

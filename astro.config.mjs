@@ -73,6 +73,10 @@ export default defineConfig({
                     label: "Unidad 12: Estructuras (struct)",
                     link: "/unidad-12-estructuras/",
                 },
+                {
+                    label: "Unidad 13: Introducción a punteros",
+                    link: "/unidad-13-punteros/",
+                },
                 ] },
             ],
         }),
