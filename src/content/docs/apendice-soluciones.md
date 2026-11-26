@@ -1459,3 +1459,231 @@ Tabla de traza de `sumaArreglo(datos, 3)` con `datos = {4, 2, 7}`:
 | 5 | Desapilar | `sumaArreglo(datos, 1)` | `1` | calcula `4 + 0` | `4` |
 | 6 | Desapilar | `sumaArreglo(datos, 2)` | `2` | calcula `2 + 4` | `6` |
 | 7 | Desapilar | `sumaArreglo(datos, 3)` | `3` | calcula `7 + 6` | `13` |
+
+
+## Unidad 12: Estructuras (struct)
+
+**Ejercicio 12.1.** Con los puntos `(2, 4)` y `(6, 10)`, la salida es `Punto medio: (4, 7)`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+struct Punto {
+    double x;
+    double y;
+};
+
+int main() {
+    Punto p1, p2, medio;
+
+    cout << "Punto 1 (x y): ";
+    cin >> p1.x >> p1.y;
+    cout << "Punto 2 (x y): ";
+    cin >> p2.x >> p2.y;
+
+    medio.x = (p1.x + p2.x) / 2;
+    medio.y = (p1.y + p2.y) / 2;
+
+    cout << "Punto medio: (" << medio.x << ", " << medio.y << ")" << endl;
+    return 0;
+}
+```
+
+**Ejercicio 12.2.** Con 3 cuadernos a `2.5` y 4 lápices a `0.75`, los totales individuales son `7.5` y `3`, y el total general es `10.5`.
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Producto {
+    string nombre;
+    double precio;
+    int cantidad;
+};
+
+double totalProducto(Producto p) {
+    return p.precio * p.cantidad;
+}
+
+int main() {
+    Producto p1 = {"Cuaderno", 2.5, 3};
+    Producto p2 = {"Lápiz", 0.75, 4};
+
+    double t1 = totalProducto(p1);
+    double t2 = totalProducto(p2);
+
+    cout << p1.nombre << ": " << t1 << endl;
+    cout << p2.nombre << ": " << t2 << endl;
+    cout << "Total a pagar: " << t1 + t2 << endl;
+    return 0;
+}
+```
+
+**Ejercicio 12.3.** Con las tres etapas `{1, 45, 50}`, `{2, 20, 35}` y `{1, 10, 40}`, la suma normalizada es `5h 17m 5s`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+struct Tiempo {
+    int horas;
+    int minutos;
+    int segundos;
+};
+
+Tiempo sumarTiempos(Tiempo a, Tiempo b) {
+    Tiempo total;
+    total.segundos = a.segundos + b.segundos;
+    total.minutos = a.minutos + b.minutos + total.segundos / 60;
+    total.segundos %= 60;
+    total.horas = a.horas + b.horas + total.minutos / 60;
+    total.minutos %= 60;
+    return total;
+}
+
+int main() {
+    Tiempo etapas[3] = {
+        {1, 45, 50},
+        {2, 20, 35},
+        {1, 10, 40}
+    };
+
+    Tiempo total = {0, 0, 0};
+    for (int i = 0; i < 3; i++) {
+        total = sumarTiempos(total, etapas[i]);
+    }
+
+    cout << "Tiempo total: " << total.horas << "h "
+         << total.minutos << "m " << total.segundos << "s" << endl;
+    return 0;
+}
+```
+
+**Ejercicio 12.4.** Con Ana (`14/5/2006`) y Luis (`20/11/2005`), la salida es `Luis nació primero.`.
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Fecha {
+    int dia;
+    int mes;
+    int anio;
+};
+
+struct Persona {
+    string nombre;
+    Fecha nac;
+};
+
+bool mismaFecha(Fecha a, Fecha b) {
+    return a.dia == b.dia && a.mes == b.mes && a.anio == b.anio;
+}
+
+bool esAnterior(Fecha a, Fecha b) {
+    if (a.anio != b.anio) {
+        return a.anio < b.anio;
+    }
+    if (a.mes != b.mes) {
+        return a.mes < b.mes;
+    }
+    return a.dia < b.dia;
+}
+
+int main() {
+    Persona p1 = {"Ana", {14, 5, 2006}};
+    Persona p2 = {"Luis", {20, 11, 2005}};
+
+    if (mismaFecha(p1.nac, p2.nac)) {
+        cout << p1.nombre << " y " << p2.nombre << " nacieron el mismo día." << endl;
+    } else if (esAnterior(p1.nac, p2.nac)) {
+        cout << p1.nombre << " nació primero." << endl;
+    } else {
+        cout << p2.nombre << " nació primero." << endl;
+    }
+    return 0;
+}
+```
+
+**Ejercicio 12.5.** Con los datos de ejemplo, en `Con alergia` aparecen Ana y Marta (`2` personas), y en `Sin alergia` aparecen Luis, Pedro y Sofía (`3` personas).
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Persona {
+    string nombre;
+    bool alergia;
+};
+
+int main() {
+    const int N = 5;
+    Persona personas[N] = {
+        {"Ana", true},
+        {"Luis", false},
+        {"Marta", true},
+        {"Pedro", false},
+        {"Sofía", false}
+    };
+
+    Persona conAlergia[N];
+    Persona sinAlergia[N];
+    int nCon = 0;
+    int nSin = 0;
+
+    for (int i = 0; i < N; i++) {
+        if (personas[i].alergia) {
+            conAlergia[nCon] = personas[i];
+            nCon++;
+        } else {
+            sinAlergia[nSin] = personas[i];
+            nSin++;
+        }
+    }
+
+    cout << "Con alergia (" << nCon << "):" << endl;
+    for (int i = 0; i < nCon; i++) {
+        cout << "- " << conAlergia[i].nombre << endl;
+    }
+
+    cout << "Sin alergia (" << nSin << "):" << endl;
+    for (int i = 0; i < nSin; i++) {
+        cout << "- " << sinAlergia[i].nombre << endl;
+    }
+    return 0;
+}
+```
+
+**Ejercicio 12.6.** Hay dos errores:
+
+1. Falta el punto y coma `;` después de la llave de cierre `}` del `struct Estudiante`, lo que provoca un error de compilación. Corrección: escribir `};`.
+2. `subirNota` recibe `Estudiante e` por valor (una copia), así que `e.nota += puntos;` no modifica `est` en `main`. Corrección: cambiar el tipo de retorno a `Estudiante`, devolver `e` con `return e;` y reasignar en `main` (`est = subirNota(est, 5);`).
+
+Programa corregido (salida: `Pedro: 79`):
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Estudiante {
+    string nombre;
+    int nota;
+};
+
+Estudiante subirNota(Estudiante e, int puntos) {
+    e.nota += puntos;
+    return e;
+}
+
+int main() {
+    Estudiante est = {"Pedro", 74};
+    est = subirNota(est, 5);
+    cout << est.nombre << ": " << est.nota << endl;
+    return 0;
+}
+```

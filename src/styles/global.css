@@ -173,6 +173,33 @@ starlight-toc h2 { font-size: 0.78rem; font-weight: 650; }
 .course-resources a:hover { text-decoration: underline; }
 .course-updated { color: var(--course-muted); font-size: 0.75rem; }
 
+/* Unit 12: array-of-structs diagram */
+.struct-diagram { margin-block: 1.75rem; font-size: 0.85rem; }
+.struct-diagram code { font-family: var(--sl-font-mono); font-size: 0.92em; }
+.struct-diagram-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; margin-bottom: 0.6rem; }
+.struct-diagram-head code { color: var(--sl-color-white); font-weight: 600; }
+.struct-diagram-head span { color: var(--course-muted); font-size: 0.78rem; }
+.struct-diagram-array { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.65rem; padding: 0.75rem; border: 1px dashed var(--course-rule); border-radius: 6px; }
+.struct-card { background: var(--course-surface); border: 1px solid var(--sl-color-hairline); border-radius: 4px; overflow: hidden; }
+.struct-card-index { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; padding: 0.35rem 0.65rem; background: var(--course-active); color: var(--course-ink); font-family: var(--sl-font-mono); font-size: 0.8rem; font-weight: 600; }
+.struct-card-index em { font-family: var(--sl-font); font-style: normal; font-size: 0.65rem; font-weight: 600; color: var(--sl-color-text-invert); background: var(--sl-color-text-accent); border-radius: 999px; padding: 0.05rem 0.45rem; white-space: nowrap; }
+.struct-field { display: flex; flex-direction: column; padding: 0.4rem 0.65rem; border-top: 1px solid var(--sl-color-hairline); }
+.struct-field span { color: var(--course-muted); font-size: 0.68rem; letter-spacing: 0.02em; }
+.struct-field b { color: var(--sl-color-white); font-family: var(--sl-font-mono); font-weight: 500; font-size: 0.95rem; }
+.struct-card.is-highlight { border-color: var(--sl-color-text-accent); box-shadow: 0 0 0 1px var(--sl-color-text-accent); }
+.struct-field.is-highlight { background: var(--sl-color-accent-low); }
+.struct-field.is-highlight b { color: var(--sl-color-text-accent); font-weight: 700; }
+.struct-path { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.5rem; list-style: none; margin: 1rem 0 0; padding: 0; }
+.struct-path li { position: relative; display: flex; flex-direction: column; gap: 0.15rem; padding: 0.45rem 0.75rem; border: 1px solid var(--sl-color-hairline); border-radius: 4px; }
+.struct-path li + li { margin: 0 0 0 1.25rem; }
+.struct-path li + li::before { content: "→"; position: absolute; left: -1.4rem; top: 50%; transform: translateY(-50%); color: var(--course-rule); }
+.struct-path li > code { color: var(--sl-color-white); font-weight: 600; }
+.struct-path li > span { color: var(--course-muted); font-size: 0.75rem; }
+.struct-path li.is-card { border-color: var(--sl-color-text-accent); }
+.struct-path li.is-field { border-color: var(--sl-color-text-accent); background: var(--sl-color-accent-low); }
+.struct-path li.is-field > code { color: var(--sl-color-text-accent); }
+.struct-diagram figcaption { margin-top: 0.75rem; color: var(--course-muted); font-size: 0.8rem; }
+
 @media (min-width: 72rem) {
     :root { --sl-content-pad-x: 3rem; }
     .header > .header { grid-template-columns: minmax(17rem, auto) 1fr auto; gap: 2rem; }
@@ -203,6 +230,10 @@ starlight-toc h2 { font-size: 0.78rem; font-weight: 650; }
     .course-section-heading h2, .sl-markdown-content h2 { font-size: 1.5rem; }
     .sl-markdown-content h3 { font-size: 1.15rem; }
     .course-resources { flex-direction: column; gap: 1rem; }
+    .struct-diagram-array { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .struct-path { flex-direction: column; }
+    .struct-path li + li { margin-left: 0; }
+    .struct-path li + li::before { content: none; }
     .sidebar-content a { font-size: 0.95rem; }
     .sidebar-content summary .large { font-size: 0.78rem; }
 }

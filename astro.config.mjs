@@ -69,6 +69,10 @@ export default defineConfig({
                     label: "Unidad 11: Recursividad",
                     link: "/unidad-11-recursividad/",
                 },
+                {
+                    label: "Unidad 12: Estructuras (struct)",
+                    link: "/unidad-12-estructuras/",
+                },
                 ] },
             ],
         }),
