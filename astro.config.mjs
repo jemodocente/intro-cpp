@@ -12,7 +12,7 @@ export default defineConfig({
     integrations: [
         starlight({
             title: "Fundamentos de C++",
-            description: "Guía de repaso de programación en C++: teoría, ejemplos y ejercicios para construir una base sólida.",
+            description: "Curso de programación en C++: bases del lenguaje, temas del curso, ejemplos y ejercicios.",
             defaultLocale: "root",
             locales: { root: { label: "Español", lang: "es" } },
             customCss: ["./src/styles/global.css"],
@@ -62,6 +62,12 @@ export default defineConfig({
                 {
                     label: "Apéndice: Soluciones",
                     link: "/apendice-soluciones/",
+                },
+                ] },
+                { label: "Temas del curso", items: [
+                {
+                    label: "Unidad 11: Recursividad",
+                    link: "/unidad-11-recursividad/",
                 },
                 ] },
             ],

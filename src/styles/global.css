@@ -164,6 +164,10 @@ starlight-toc h2 { font-size: 0.78rem; font-weight: 650; }
 .course-unit-list a > svg { color: var(--course-rule); flex-shrink: 0; transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1); }
 .course-unit-list a:hover { color: var(--sl-color-text-accent); background: var(--course-surface); }
 .course-unit-list a:hover > svg { transform: translateX(3px); color: var(--sl-color-text-accent); }
+.course-unit-list-topics { grid-auto-flow: row; grid-template-rows: auto; }
+.course-unit-list-topics > li:nth-last-child(-n+2) { border-bottom: 1px solid var(--sl-color-hairline); }
+.course-unit-upcoming { display: flex; gap: 1rem; align-items: center; padding: 1.05rem 0.3rem; color: var(--course-muted); opacity: 0.78; cursor: default; }
+.course-unit-badge { flex-shrink: 0; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; color: var(--course-muted); background: var(--course-surface); border: 1px solid var(--sl-color-hairline); border-radius: 999px; padding: 0.2rem 0.6rem; }
 .course-resources { display: flex; flex-wrap: wrap; gap: 1rem 2.25rem; padding: 1.4rem 0; }
 .course-resources a { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--sl-color-text-accent); font-size: 0.82rem; text-decoration: none; }
 .course-resources a:hover { text-decoration: underline; }
@@ -193,8 +197,8 @@ starlight-toc h2 { font-size: 0.78rem; font-weight: 650; }
     .course-page-title-home h1 { font-size: clamp(2.2rem, 8vw, 3rem); }
     .course-page-meta { gap: 0.5rem 1.35rem; font-size: 0.72rem; }
     .course-unit-list { display: block; }
-    .course-unit-list > li:nth-child(5) { border-bottom: 0; }
-    .course-unit-list a { padding-block: 1rem; }
+    .course-unit-list > li:nth-child(5), .course-unit-list-topics > li:nth-last-child(2) { border-bottom: 0; }
+    .course-unit-list a, .course-unit-upcoming { padding-block: 1rem; }
     .course-section-heading { margin-top: 2.75rem; }
     .course-section-heading h2, .sl-markdown-content h2 { font-size: 1.5rem; }
     .sl-markdown-content h3 { font-size: 1.15rem; }

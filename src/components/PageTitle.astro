@@ -7,7 +7,7 @@ const unit = entry.data.title.match(/^Unidad (\d+):\s*(.*)/);
 <div class:list={["course-page-title", { "course-page-title-home": home }]}>
     <h1 id="_top">{home ? "Fundamentos de C++" : unit ? unit[2] : entry.data.title}</h1>
     <div class="course-page-meta">
-        {home ? <><span>Guía de repaso</span><span>C++17</span><span>10 unidades</span></> :
+        {home ? <><span>Curso de C++</span><span>C++17</span></> :
             unit ? <><span>Unidad {unit[1].padStart(2, "0")}</span><span>Fundamentos de C++</span></> :
             <span>Material de consulta</span>}
     </div>

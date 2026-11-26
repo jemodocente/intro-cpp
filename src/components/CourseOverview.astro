@@ -14,14 +14,19 @@ const units = [
     ["Biblioteca cmath", "Funciones matemáticas", "unidad-9-biblioteca-cmath"],
     ["Práctica integradora", "Aplica lo aprendido", "unidad-10-practica-integradora"],
 ];
+const courseTopics: [string, string, string | null][] = [
+    ["Recursividad", "Funciones que se llaman a sí mismas, pila de llamadas y traza", "unidad-11-recursividad"],
+    ["Estructuras (struct)", "Tipos de datos compuestos para agrupar información", null],
+    ["Introducción a punteros", "Direcciones de memoria, paso por referencia y arreglos", null],
+];
 const code = '#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << "Hola, mundo" << endl;\n    return 0;\n}';
 ---
 
-<section class="course-intro" aria-label="Bienvenida a la guía">
+<section class="course-intro" aria-label="Bienvenida al curso">
     <div class="course-intro-copy">
-        <p>Esta guía reúne las bases que necesitas para los temas que vienen: recursividad, estructuras, punteros, listas enlazadas y programación orientada a objetos. Todos esos temas usan lo que aquí repasarás, así que conviene dominarlo antes de avanzar.</p>
+        <p>Este curso reúne primero las bases de C++ y continúa con los temas principales de la materia: recursividad, estructuras, punteros y más. Cada unidad incluye teoría directa, ejemplos compilables y ejercicios por dificultad.</p>
         <div class="course-actions">
-            <a class="course-start" href={`${base}/unidad-1-primer-programa/`}>Comenzar el repaso <Icon name="right-arrow" size="1.1rem" /></a>
+            <a class="course-start" href={`${base}/unidad-1-primer-programa/`}>Comenzar el curso <Icon name="right-arrow" size="1.1rem" /></a>
             <a class="course-contents-link" href="#temario">Explorar el temario <Icon name="down-arrow" size="1rem" /></a>
         </div>
     </div>
@@ -51,4 +56,32 @@ const code = '#include <iostream>\nusing namespace std;\n\nint main() {\n    cou
         <a href={`${base}/lista-verificacion/`}><Icon name="approve-check" size="1.2rem" /> Lista de verificación <Icon name="right-arrow" size="1rem" /></a>
         <a href={`${base}/apendice-soluciones/`}><Icon name="open-book" size="1.2rem" /> Apéndice de soluciones <Icon name="right-arrow" size="1rem" /></a>
     </div>
+
+    <div class="course-section-heading">
+        <h2 id="temas-del-curso">Temas del curso</h2>
+        <span>Construye sobre las bases</span>
+    </div>
+    <ol class="course-unit-list course-unit-list-topics" role="list">
+        {courseTopics.map(([title, description, slug], index) => {
+            const unitNumber = index + 11;
+            const formatted = String(unitNumber).padStart(2, "0");
+            return (
+                <li>
+                    {slug ? (
+                        <a href={`${base}/${slug}/`}>
+                            <span class="course-unit-number" aria-label={`Unidad ${unitNumber}`}>{formatted}</span>
+                            <span class="course-unit-description"><strong>{title}</strong><span>{description}</span></span>
+                            <Icon name="right-arrow" size="1.2rem" />
+                        </a>
+                    ) : (
+                        <div class="course-unit-upcoming" aria-disabled="true">
+                            <span class="course-unit-number" aria-label={`Unidad ${unitNumber}`}>{formatted}</span>
+                            <span class="course-unit-description"><strong>{title}</strong><span>{description}</span></span>
+                            <span class="course-unit-badge">Próximamente</span>
+                        </div>
+                    )}
+                </li>
+            );
+        })}
+    </ol>
 </section>

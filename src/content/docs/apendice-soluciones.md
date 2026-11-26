@@ -1291,3 +1291,171 @@ int mejor = indiceMaximo(notas, N);
 cout << "Promedio del grupo: " << media << endl;
 cout << "Mejor nota: " << nombres[mejor] << " con " << notas[mejor] << endl;
 ```
+
+## Unidad 11: Recursividad
+
+**Ejercicio 11.1.** Con `n = 5`, la salida es `15` (`1 + 2 + 3 + 4 + 5`).
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int sumaHasta(int n) {
+    if (n <= 1) {
+        return n;
+    }
+    return n + sumaHasta(n - 1);
+}
+
+int main() {
+    cout << "Suma hasta 5: " << sumaHasta(5) << endl;   // 15
+    return 0;
+}
+```
+
+**Ejercicio 11.2.** Con `2^5` la salida es `32`; con `3^0` es `1`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int potencia(int x, int y) {
+    if (y == 0) {
+        return 1;
+    }
+    return x * potencia(x, y - 1);
+}
+
+int main() {
+    cout << "2^5 = " << potencia(2, 5) << endl;   // 32
+    cout << "3^0 = " << potencia(3, 0) << endl;   // 1
+    return 0;
+}
+```
+
+**Ejercicio 11.3.** De `3` a `7`, la salida ascendente es `3 4 5 6 7` y la descendente es `7 6 5 4 3`. Observa que la única diferencia es si `cout` va antes o después de la llamada recursiva.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+void escribeNumeros(int ini, int fin) {
+    if (ini > fin) {
+        return;
+    }
+    cout << ini << " ";
+    escribeNumeros(ini + 1, fin);
+}
+
+void escribeNumerosDesc(int ini, int fin) {
+    if (ini > fin) {
+        return;
+    }
+    escribeNumerosDesc(ini + 1, fin);
+    cout << ini << " ";
+}
+
+int main() {
+    escribeNumeros(3, 7);
+    cout << endl;
+    escribeNumerosDesc(3, 7);
+    cout << endl;
+    return 0;
+}
+```
+
+**Ejercicio 11.4.** Para `(48, 18)` ambas funciones devuelven `6`; para `(35, 14)` ambas devuelven `7`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int mcdRec(int a, int b) {
+    if (b == 0) {
+        return a;
+    }
+    return mcdRec(b, a % b);
+}
+
+int mcdIter(int a, int b) {
+    while (b != 0) {
+        int resto = a % b;
+        a = b;
+        b = resto;
+    }
+    return a;
+}
+
+int main() {
+    cout << "MCD(48, 18) rec: " << mcdRec(48, 18) << endl;
+    cout << "MCD(48, 18) iter: " << mcdIter(48, 18) << endl;
+    cout << "MCD(35, 14) rec: " << mcdRec(35, 14) << endl;
+    cout << "MCD(35, 14) iter: " << mcdIter(35, 14) << endl;
+    return 0;
+}
+```
+
+**Ejercicio 11.5.** Con `"ana"` y `"reconocer"` la salida es `true`; con `"hola"` es `false`.
+
+```cpp
+#include <iostream>
+#include <string>
+using namespace std;
+
+bool esPalindromo(string s, int ini, int fin) {
+    if (ini >= fin) {
+        return true;
+    }
+    if (s[ini] != s[fin]) {
+        return false;
+    }
+    return esPalindromo(s, ini + 1, fin - 1);
+}
+
+int main() {
+    string palabras[3] = {"ana", "reconocer", "hola"};
+    cout << boolalpha;
+    for (int i = 0; i < 3; i++) {
+        string p = palabras[i];
+        cout << p << ": " << esPalindromo(p, 0, p.length() - 1) << endl;
+    }
+    return 0;
+}
+```
+
+**Ejercicio 11.6.** Hay dos errores:
+
+1. Falta `return` en la línea del caso recursivo: la expresión se calcula pero no se devuelve. Corrección: agregar `return` al principio de la línea.
+2. La llamada recursiva pasa `n` en vez de `n - 1`, por lo que `n` nunca cambia, jamás llega al caso base `n == 0` y provoca un desbordamiento de pila. Corrección: llamar a `sumaArreglo(arr, n - 1)`.
+
+Programa corregido (con `{4, 2, 7}`, la salida es `13`):
+
+```cpp
+#include <iostream>
+using namespace std;
+
+int sumaArreglo(int arr[], int n) {
+    if (n == 0) {
+        return 0;
+    }
+    return arr[n - 1] + sumaArreglo(arr, n - 1);
+}
+
+int main() {
+    int datos[3] = {4, 2, 7};
+    cout << "Suma: " << sumaArreglo(datos, 3) << endl;   // 13
+    return 0;
+}
+```
+
+Tabla de traza de `sumaArreglo(datos, 3)` con `datos = {4, 2, 7}`:
+
+| Paso | Fase | Llamada activa | `n` | Acción o expresión pendiente | Valor devuelto |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Apilar | `sumaArreglo(datos, 3)` | `3` | espera `datos[2] + sumaArreglo(datos, 2)` (`7 + ...`) | pendiente |
+| 2 | Apilar | `sumaArreglo(datos, 2)` | `2` | espera `datos[1] + sumaArreglo(datos, 1)` (`2 + ...`) | pendiente |
+| 3 | Apilar | `sumaArreglo(datos, 1)` | `1` | espera `datos[0] + sumaArreglo(datos, 0)` (`4 + ...`) | pendiente |
+| 4 | Caso base | `sumaArreglo(datos, 0)` | `0` | `n == 0` es verdadero | `0` |
+| 5 | Desapilar | `sumaArreglo(datos, 1)` | `1` | calcula `4 + 0` | `4` |
+| 6 | Desapilar | `sumaArreglo(datos, 2)` | `2` | calcula `2 + 4` | `6` |
+| 7 | Desapilar | `sumaArreglo(datos, 3)` | `3` | calcula `7 + 6` | `13` |

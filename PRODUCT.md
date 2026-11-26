@@ -6,7 +6,7 @@
 web
 
 ## Product Purpose
-Guía de repaso en español de las bases de C++, previa a recursividad y programación orientada a objetos. El contenido existente organiza diez unidades, ejercicios por dificultad, una lista de verificación y soluciones.
+Curso en español de programación en C++ por secciones: parte de diez unidades de bases del lenguaje y crece con los temas del curso (comenzando por recursividad), con ejercicios por dificultad, lista de verificación y soluciones.
 
 ## Users
 Inferido del contenido: estudiantes que repasan programación con el editor y el compilador abiertos. No se ha confirmado una institución ni un público más específico.
