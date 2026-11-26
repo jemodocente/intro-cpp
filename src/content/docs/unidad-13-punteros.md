@@ -196,7 +196,7 @@ Observa dos cosas clave:
 1. **En la llamada** pasas las direcciones con `&`: `intercambiar(&x, &y);`.
 2. **Dentro de la función** usas `*a` y `*b` para leer y modificar los valores originales en `main`.
 
-Esta técnica también permite que una función "devuelva" **más de un resultado** a la vez: recibe punteros hacia las variables donde debe escribir cada resultado (lo practicarás en el Ejercicio 13.2).
+Esta técnica también permite que una función "devuelva" **más de un resultado** a la vez: recibe punteros hacia las variables donde debe escribir cada resultado (lo practicarás en el Ejercicio 13.3).
 
 > **Nota:** C++ también tiene una sintaxis alternativa llamada **referencias** (`void intercambiar(int& a, int& b)`), que logra el mismo efecto sin escribir `&` en la llamada ni `*` dentro de la función. En este curso trabajamos primero con punteros porque entender direcciones de memoria es indispensable para trabajar con arreglos, estructuras y temas posteriores como listas enlazadas.
 
@@ -327,13 +327,13 @@ int main() {
 
 _Pista:_ recuerda que `p = &b;` cambia a dónde apunta `p`, pero no modifica el valor de `a`.
 
-★★ **Ejercicio 13.2.** Escribe una función `void maxMin(int* v, int n, int* max, int* min)` que recorra un arreglo de `n` enteros y guarde el valor más grande en `*max` y el más pequeño en `*min`. En `main`, pruébala con el arreglo `{14, 3, 27, 9, 18}` y muestra ambos resultados.
-
-_Pista:_ inicializa `*max = v[0];` y `*min = v[0];` antes del ciclo, y en `main` llama a `maxMin(datos, 5, &mayor, &menor);`.
-
-★ **Ejercicio 13.3.** Escribe una función `void duplicar(int* v, int n)` que multiplique por 2 cada elemento del arreglo usando **aritmética de punteros** (`*(v + i)` o avanzando un puntero con `p++`), sin usar corchetes `[]` dentro de la función. Pruébala en `main` con `{4, 7, 2, 9}` e imprime el arreglo resultante.
+★ **Ejercicio 13.2.** Escribe una función `void duplicar(int* v, int n)` que multiplique por 2 cada elemento del arreglo usando **aritmética de punteros** (`*(v + i)` o avanzando un puntero con `p++`), sin usar corchetes `[]` dentro de la función. Pruébala en `main` con `{4, 7, 2, 9}` e imprime el arreglo resultante.
 
 _Pista:_ declara `int* p = v;` dentro de la función y en cada iteración haz `*p *= 2; p++;`.
+
+★★ **Ejercicio 13.3.** Escribe una función `void maxMin(int* v, int n, int* max, int* min)` que recorra un arreglo de `n` enteros y guarde el valor más grande en `*max` y el más pequeño en `*min`. En `main`, pruébala con el arreglo `{14, 3, 27, 9, 18}` y muestra ambos resultados.
+
+_Pista:_ inicializa `*max = v[0];` y `*min = v[0];` antes del ciclo, y en `main` llama a `maxMin(datos, 5, &mayor, &menor);`.
 
 ★★ **Ejercicio 13.4.** Define `struct Fecha { int dia; int mes; int anio; };` y escribe tres funciones que trabajen con punteros a `Fecha`:
 

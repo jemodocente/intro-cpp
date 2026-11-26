@@ -1699,7 +1699,33 @@ Traza paso a paso:
 3. `p = &b;` → ahora `p` apunta a `b` (`12`); `a` sigue valiendo `8`.
 4. `*p += a;` → suma `a` (`8`) al valor apuntado por `p` (`b`), así que `b` pasa a valer `20` (y `*p` también vale `20`).
 
-**Ejercicio 13.2.** Con `{14, 3, 27, 9, 18}`, la salida es `Máximo: 27` y `Mínimo: 3`.
+**Ejercicio 13.2.** Con `{4, 7, 2, 9}`, la salida es `8 14 4 18`.
+
+```cpp
+#include <iostream>
+using namespace std;
+
+void duplicar(int* v, int n) {
+    int* p = v;
+    for (int i = 0; i < n; i++) {
+        *p *= 2;
+        p++;
+    }
+}
+
+int main() {
+    int datos[4] = {4, 7, 2, 9};
+    duplicar(datos, 4);
+
+    for (int i = 0; i < 4; i++) {
+        cout << datos[i] << " ";
+    }
+    cout << endl;
+    return 0;
+}
+```
+
+**Ejercicio 13.3.** Con `{14, 3, 27, 9, 18}`, la salida es `Máximo: 27` y `Mínimo: 3`.
 
 ```cpp
 #include <iostream>
@@ -1726,32 +1752,6 @@ int main() {
 
     cout << "Máximo: " << mayor << endl;
     cout << "Mínimo: " << menor << endl;
-    return 0;
-}
-```
-
-**Ejercicio 13.3.** Con `{4, 7, 2, 9}`, la salida es `8 14 4 18`.
-
-```cpp
-#include <iostream>
-using namespace std;
-
-void duplicar(int* v, int n) {
-    int* p = v;
-    for (int i = 0; i < n; i++) {
-        *p *= 2;
-        p++;
-    }
-}
-
-int main() {
-    int datos[4] = {4, 7, 2, 9};
-    duplicar(datos, 4);
-
-    for (int i = 0; i < 4; i++) {
-        cout << datos[i] << " ";
-    }
-    cout << endl;
     return 0;
 }
 ```
